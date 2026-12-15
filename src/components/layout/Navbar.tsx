@@ -97,7 +97,7 @@ export default function Navbar() {
             width={533}
             height={442}
             className={`w-auto object-contain transition-[height] duration-500 ${
-              expanded ? 'h-[88px] sm:h-[112px] lg:h-[150px]' : 'h-14 sm:h-[60px]'
+              expanded ? 'h-[88px] sm:h-[112px] lg:h-[150px]' : 'h-14'
             }`}
           />
         </Link>

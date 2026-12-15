@@ -3,6 +3,8 @@ import NetlifyFormFields from '../components/forms/NetlifyFormFields'
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '../data/contact'
 import { trackEvent } from '../analytics/gtag'
 import { formFields, submitNetlifyForm, type FormStatus } from '../lib/netlifyForms'
+import PageHero from '../components/ui/PageHero'
+import { Icon, IconBadge, type IconName } from '../components/ui/Icon'
 
 const FORM_NAME = 'contact'
 
@@ -20,38 +22,29 @@ export default function Contact() {
   }
 
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="py-20 px-6 text-center bg-dark-800 relative">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)]" />
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <p className="section-label mb-4">Get in Touch</p>
-          <h1 className="section-title mb-6">Contact Us</h1>
-          <div className="divider-gold mb-6" />
-          <p className="text-gold-100/55 font-body leading-relaxed">
-            Have a question? Ready to enroll? We'd love to hear from you.
-          </p>
-        </div>
-      </section>
+    <div>
+      <PageHero label="Get in Touch" title="Contact Us">
+        Have a question? Ready to enroll? We'd love to hear from you.
+      </PageHero>
 
       {/* Contact Grid */}
-      <section className="py-20 px-6">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-12">
+      <section className="py-16 sm:py-20 px-5 sm:px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-10 lg:gap-12">
           {/* Info */}
           <div className="lg:col-span-1 space-y-8">
             <div>
               <p className="section-label mb-6">Find Us</p>
               <div className="space-y-6">
                 {[
-                  { icon: '📞', label: 'Phone', value: CONTACT_PHONE_DISPLAY },
-                  { icon: '✉️', label: 'Email', value: CONTACT_EMAIL },
-                  { icon: '🕐', label: 'Office Hours', value: 'Mon–Fri: 9:00 – 18:00\nSat: 9:00 – 14:00' },
+                  { icon: 'phone' as IconName, label: 'Phone', value: CONTACT_PHONE_DISPLAY },
+                  { icon: 'mail' as IconName, label: 'Email', value: CONTACT_EMAIL },
+                  { icon: 'clock' as IconName, label: 'Office Hours', value: 'Mon–Fri: 9:00 – 18:00\nSat: 9:00 – 14:00' },
                 ].map((item) => (
                   <div key={item.label} className="flex gap-4">
-                    <span className="text-2xl shrink-0">{item.icon}</span>
+                    <IconBadge name={item.icon} size="sm" />
                     <div>
                       <p className="text-xs text-gold-400 uppercase tracking-widest font-body mb-1">{item.label}</p>
-                      <p className="text-sm text-gold-100/65 font-body whitespace-pre-line">{item.value}</p>
+                      <p className="text-sm text-gold-100/80 font-body whitespace-pre-line">{item.value}</p>
                     </div>
                   </div>
                 ))}
@@ -69,12 +62,12 @@ export default function Contact() {
                   <a
                     key={s.label}
                     href={s.href}
-                    title={s.label}
+                    aria-label={s.label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 border border-gold-400/25 flex items-center justify-center text-gold-400/60 hover:text-gold-400 hover:border-gold-400/60 transition-colors text-xs font-body"
+                    className="w-11 h-11 rounded-full border border-gold-400/50 flex items-center justify-center text-gold-400 hover:bg-gold-400/15 transition-colors"
                   >
-                    {s.label[0]}
+                    <Icon name={s.label.toLowerCase() as IconName} className="w-5 h-5" />
                   </a>
                 ))}
               </div>
@@ -83,12 +76,12 @@ export default function Contact() {
           </div>
 
           {/* Form */}
-          <div className="lg:col-span-2 card-luxury p-10">
+          <div className="lg:col-span-2 card-luxury p-6 sm:p-10">
             {status === 'success' ? (
               <div className="text-center py-16">
-                <div className="text-5xl mb-6">✦</div>
+                <div className="flex justify-center mb-6"><IconBadge name="check" size="lg" /></div>
                 <h3 className="font-serif text-2xl font-bold text-gold-100 mb-4">Message Received</h3>
-                <p className="text-gold-100/55 font-body">
+                <p className="text-gold-100/75 font-body">
                   Thank you for reaching out. A member of our team will be in touch within 24 hours.
                 </p>
               </div>
@@ -106,26 +99,26 @@ export default function Contact() {
                   <NetlifyFormFields formName={FORM_NAME} />
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs text-gold-400 uppercase tracking-widest font-body mb-2">Full Name *</label>
+                      <label className="field-label">Full Name *</label>
                       <input
                         type="text"
                         name="name"
                         required
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full bg-dark-700 border border-gold-400/20 px-4 py-3 text-sm text-gold-100/80 placeholder-gold-100/25 focus:outline-none focus:border-gold-400/50 font-body transition-colors"
+                        className="input-luxury"
                         placeholder="Your full name"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-gold-400 uppercase tracking-widest font-body mb-2">Email *</label>
+                      <label className="field-label">Email *</label>
                       <input
                         type="email"
                         name="email"
                         required
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full bg-dark-700 border border-gold-400/20 px-4 py-3 text-sm text-gold-100/80 placeholder-gold-100/25 focus:outline-none focus:border-gold-400/50 font-body transition-colors"
+                        className="input-luxury"
                         placeholder="your@email.com"
                       />
                     </div>
@@ -133,24 +126,24 @@ export default function Contact() {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs text-gold-400 uppercase tracking-widest font-body mb-2">Phone</label>
+                      <label className="field-label">Phone</label>
                       <input
                         type="tel"
                         name="phone"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="w-full bg-dark-700 border border-gold-400/20 px-4 py-3 text-sm text-gold-100/80 placeholder-gold-100/25 focus:outline-none focus:border-gold-400/50 font-body transition-colors"
+                        className="input-luxury"
                         placeholder="+356 xxxx xxxx"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-gold-400 uppercase tracking-widest font-body mb-2">Subject *</label>
+                      <label className="field-label">Subject *</label>
                       <select
                         name="subject"
                         required
                         value={form.subject}
                         onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                        className="w-full bg-dark-700 border border-gold-400/20 px-4 py-3 text-sm text-gold-100/80 focus:outline-none focus:border-gold-400/50 font-body transition-colors"
+                        className="input-luxury"
                       >
                         <option value="">Select a topic...</option>
                         <option>Course Enquiry</option>
@@ -164,20 +157,20 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-xs text-gold-400 uppercase tracking-widest font-body mb-2">Message *</label>
+                    <label className="field-label">Message *</label>
                     <textarea
                       name="message"
                       required
                       rows={6}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      className="w-full bg-dark-700 border border-gold-400/20 px-4 py-3 text-sm text-gold-100/80 placeholder-gold-100/25 focus:outline-none focus:border-gold-400/50 font-body transition-colors resize-none"
+                      className="input-luxury resize-none"
                       placeholder="Tell us how we can help you..."
                     />
                   </div>
 
                   {status === 'error' && (
-                    <p role="alert" className="text-sm text-red-400 font-body">
+                    <p role="alert" className="text-sm text-rose-300 font-body">
                       Sorry, your message could not be sent. Please email us at{' '}
                       <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>.
                     </p>

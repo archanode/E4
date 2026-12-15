@@ -114,13 +114,13 @@ export default function Hero() {
           </p>
 
           <div className="mt-7 lg:mt-9 flex flex-col sm:flex-row gap-3.5 sm:gap-5">
-            <Link to="/courses" className="btn-primary !text-[18px] lg:!text-[20px] !h-14 lg:!h-[60px] !px-9">
+            <Link to="/courses" className="btn-primary !text-[18px] lg:!text-[17px] xl:!text-[20px] !h-14 lg:!h-[60px] !px-9 lg:!px-6 xl:!px-9">
               Explore Programs
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4.75 12h14.5M13.25 6l6 6-6 6" />
               </svg>
             </Link>
-            <Link to="/coaching" className="btn-outline !text-[18px] lg:!text-[20px] !h-14 lg:!h-[60px] !px-9">
+            <Link to="/coaching" className="btn-outline !text-[18px] lg:!text-[17px] xl:!text-[20px] !h-14 lg:!h-[60px] !px-9 lg:!px-6 xl:!px-9">
               <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dfc080" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3.75" y="5.25" width="16.5" height="15" rx="2" />
                 <path d="M3.75 9.75h16.5M8 3.25v4M16 3.25v4M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01" />

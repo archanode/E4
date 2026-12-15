@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Icon, IconBadge, type IconName } from '../components/ui/Icon'
 
 const enrolledCourses = [
   { title: 'Tactical Mastery', progress: 65, nextLesson: 'Lesson 16: The Windmill', coach: 'IM Carlos Rodrigues', nextDate: 'Mon, Mar 23' },
@@ -22,7 +23,7 @@ export default function StudentPortal() {
   return (
     <div className="pt-20 min-h-screen">
       {/* Header */}
-      <div className="bg-dark-800 border-b border-gold-400/15 py-8 px-6">
+      <div className="page-teal border-b border-gold-400/25 py-8 px-5 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
           <div>
             <p className="section-label mb-1">Welcome back</p>
@@ -33,26 +34,24 @@ export default function StudentPortal() {
               <p className="font-serif text-lg font-bold text-gold-100">John Doe</p>
               <p className="text-xs text-gold-400/60 font-body">Scholar Plan · Rating: 1450</p>
             </div>
-            <div className="w-12 h-12 border border-gold-400/30 flex items-center justify-center bg-dark-700">
-              <span className="text-gold-400/50 text-xl">♞</span>
-            </div>
+            <IconBadge name="knight" />
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 py-10">
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
           {[
-            { label: 'Lessons Completed', value: '24', icon: '📚' },
-            { label: 'Current Rating', value: '1,450', icon: '📈' },
-            { label: 'Sessions This Month', value: '6', icon: '🗓️' },
-            { label: 'Puzzles Solved', value: '312', icon: '♟' },
+            { label: 'Lessons Completed', value: '24', icon: 'book' as IconName },
+            { label: 'Current Rating', value: '1,450', icon: 'trend' as IconName },
+            { label: 'Sessions This Month', value: '6', icon: 'calendar' as IconName },
+            { label: 'Puzzles Solved', value: '312', icon: 'puzzle' as IconName },
           ].map((s) => (
             <div key={s.label} className="card-luxury p-5 text-center">
-              <div className="text-3xl mb-2">{s.icon}</div>
+              <div className="flex justify-center mb-3"><IconBadge name={s.icon} size="sm" /></div>
               <div className="font-serif text-2xl font-bold gold-gradient mb-1">{s.value}</div>
-              <div className="text-xs text-gold-100/45 font-body">{s.label}</div>
+              <div className="text-xs text-gold-100/70 font-body">{s.label}</div>
             </div>
           ))}
         </div>
@@ -71,21 +70,21 @@ export default function StudentPortal() {
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h3 className="font-serif text-lg font-bold text-gold-100">{c.title}</h3>
-                        <p className="text-xs text-gold-100/45 font-body">{c.coach}</p>
+                        <p className="text-xs text-gold-100/70 font-body">{c.coach}</p>
                       </div>
                       <span className="text-sm font-bold gold-gradient font-body">{c.progress}%</span>
                     </div>
                     {/* Progress bar */}
-                    <div className="h-1.5 bg-dark-600 mb-4">
+                    <div className="h-2 rounded-full bg-dark-500 mb-4 overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-gold-500 to-gold-400"
+                        className="h-full rounded-full bg-gradient-to-r from-gold-500 to-gold-300"
                         style={{ width: `${c.progress}%` }}
                       />
                     </div>
                     <div className="flex justify-between items-center">
                       <div>
                         <p className="text-xs text-gold-400/60 font-body">Next: {c.nextLesson}</p>
-                        <p className="text-xs text-gold-100/35 font-body">{c.nextDate}</p>
+                        <p className="text-xs text-gold-100/80 font-body">{c.nextDate}</p>
                       </div>
                       <button className="btn-primary text-xs py-2 px-4">Continue</button>
                     </div>
@@ -111,7 +110,7 @@ export default function StudentPortal() {
                       <div className="w-px h-10 bg-gold-400/15" />
                       <div>
                         <p className="font-body font-bold text-gold-100 text-sm">{s.title}</p>
-                        <p className="text-xs text-gold-100/45 font-body">{s.time} · {s.coach} · {s.format}</p>
+                        <p className="text-xs text-gold-100/70 font-body">{s.time} · {s.coach} · {s.format}</p>
                       </div>
                     </div>
                     <button className="btn-outline text-xs py-1.5 px-4">Join</button>
@@ -131,13 +130,13 @@ export default function StudentPortal() {
                   <div key={i} className="flex justify-between items-center py-2 border-b border-gold-400/10 last:border-0">
                     <div>
                       <p className="text-sm font-body text-gold-100/70">vs {g.opponent}</p>
-                      <p className="text-xs text-gold-100/35 font-body">{g.date}</p>
+                      <p className="text-xs text-gold-100/80 font-body">{g.date}</p>
                     </div>
                     <div className="text-right">
-                      <span className={`text-sm font-bold font-body ${g.result === 'Win' ? 'text-green-400' : g.result === 'Loss' ? 'text-red-400' : 'text-gold-400'}`}>
+                      <span className={`text-sm font-bold font-body ${g.result === 'Win' ? 'text-emerald-300' : g.result === 'Loss' ? 'text-rose-300' : 'text-gold-400'}`}>
                         {g.result}
                       </span>
-                      <p className={`text-xs font-body ${g.rating.startsWith('+') ? 'text-green-400' : g.rating.startsWith('-') ? 'text-red-400' : 'text-gold-100/40'}`}>
+                      <p className={`text-xs font-body ${g.rating.startsWith('+') ? 'text-emerald-300' : g.rating.startsWith('-') ? 'text-rose-300' : 'text-gold-100/80'}`}>
                         {g.rating}
                       </p>
                     </div>
@@ -161,10 +160,10 @@ export default function StudentPortal() {
                   <Link
                     key={a.label}
                     to={a.to}
-                    className="flex justify-between items-center py-2.5 px-4 border border-gold-400/15 text-sm font-body text-gold-100/65 hover:text-gold-400 hover:border-gold-400/35 transition-all"
+                    className="flex justify-between items-center py-2.5 px-4 rounded-lg border border-gold-400/25 text-sm font-body text-gold-100/80 hover:text-gold-400 hover:border-gold-400/50 transition-all"
                   >
                     {a.label}
-                    <span className="text-gold-400/50">→</span>
+                    <Icon name="arrowRight" className="w-4 h-4 text-gold-400" />
                   </Link>
                 ))}
               </div>

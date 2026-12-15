@@ -1,29 +1,21 @@
 import { Link } from 'react-router-dom'
 import elenaPhoto from '../../elena.jpg'
+import PageHero from '../components/ui/PageHero'
+import { Icon, IconBadge, type IconName } from '../components/ui/Icon'
 
 const values = [
-  { icon: '♛', title: 'Excellence', desc: 'We hold ourselves to the highest standard in everything — coaching quality, student care, and results.' },
-  { icon: '♟', title: 'Integrity', desc: 'Chess teaches honesty. We bring that same integrity to every interaction with our students and families.' },
-  { icon: '🎓', title: 'Education', desc: 'We are educators first. Chess is our medium for teaching focus, discipline, and strategic thinking.' },
-  { icon: '🤝', title: 'Community', desc: 'We foster a warm, welcoming community where players of all levels belong and thrive together.' },
+  { icon: 'queen' as IconName, title: 'Excellence', desc: 'We hold ourselves to the highest standard in everything — coaching quality, student care, and results.' },
+  { icon: 'pawn' as IconName, title: 'Integrity', desc: 'Chess teaches honesty. We bring that same integrity to every interaction with our students and families.' },
+  { icon: 'mortarboard' as IconName, title: 'Education', desc: 'We are educators first. Chess is our medium for teaching focus, discipline, and strategic thinking.' },
+  { icon: 'community' as IconName, title: 'Community', desc: 'We foster a warm, welcoming community where players of all levels belong and thrive together.' },
 ]
 
 export default function About() {
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="py-24 px-6 text-center relative">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)]" />
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <p className="section-label mb-4">Our Story</p>
-          <h1 className="section-title mb-6">About E4 Chess Academy</h1>
-          <div className="divider-gold mb-8" />
-          <p className="text-gold-100/60 font-body leading-relaxed text-lg">
-            Born from a passion for chess and a vision to make world-class coaching accessible, E4 Chess Academy
-            has become Malta's premier destination for serious chess education.
-          </p>
-        </div>
-      </section>
+    <div>
+      <PageHero label="Our Story" title="About E4 Chess Academy" nextBg="#003c44">
+        Born from a passion for chess and a vision to make world-class coaching accessible, E4 Chess Academy has become Malta's premier destination for serious chess education.
+      </PageHero>
 
       {/* Story */}
       <section className="py-20 px-6 bg-dark-800">
@@ -31,7 +23,7 @@ export default function About() {
           <div>
             <p className="section-label mb-4">How It Started</p>
             <h2 className="font-serif text-4xl font-bold text-gold-100 mb-6">A Vision for Chess Excellence</h2>
-            <div className="space-y-4 text-gold-100/60 font-body leading-relaxed">
+            <div className="space-y-4 text-gold-100/78 font-body leading-relaxed">
               <p>
                 E4 Chess Academy was founded on the belief that structured, high-quality chess education
                 can unlock potential in students far beyond the chessboard.
@@ -47,9 +39,9 @@ export default function About() {
             </div>
           </div>
           <div className="relative flex justify-center">
-            <div className="w-80 h-80 border border-gold-400/20 flex items-center justify-center bg-dark-700 relative">
-              <span className="text-8xl text-gold-400/20">♚</span>
-              <div className="absolute top-4 left-4 w-full h-full border border-gold-400/10" />
+            <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-2xl border border-gold-400/25 flex items-center justify-center bg-dark-700 relative text-e4-gold/40">
+              <Icon name="king" className="w-36 h-36" strokeWidth={1} />
+              <div className="absolute top-4 left-4 w-full h-full rounded-2xl border border-gold-400/15" />
             </div>
           </div>
         </div>
@@ -66,9 +58,9 @@ export default function About() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v) => (
               <div key={v.title} className="card-luxury p-8 text-center">
-                <div className="text-4xl mb-4">{v.icon}</div>
+                <div className="flex justify-center mb-5"><IconBadge name={v.icon} /></div>
                 <h3 className="font-serif text-xl font-bold text-gold-100 mb-3">{v.title}</h3>
-                <p className="text-sm text-gold-100/50 font-body leading-relaxed">{v.desc}</p>
+                <p className="text-sm text-gold-100/72 font-body leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -87,11 +79,11 @@ export default function About() {
             {/* Photo */}
             <div className="flex justify-center">
               <div className="relative">
-                <div className="border-2 border-gold-400/30 overflow-hidden">
-                  <img src={elenaPhoto} alt="Elena Ghitza" className="w-72 md:w-96 object-contain" />
+                <div className="border-2 border-gold-400/40 overflow-hidden rounded-2xl">
+                  <img src={elenaPhoto} alt="Elena Ghitza" className="w-64 sm:w-72 md:w-96 object-contain" />
                 </div>
-                <div className="absolute -bottom-4 -right-4 w-full h-full border border-gold-400/10" />
-                <div className="absolute -top-4 -left-4 w-full h-full border border-gold-400/5" />
+                <div className="absolute -bottom-4 -right-4 w-full h-full rounded-2xl border border-gold-400/15 -z-10" />
+                <div className="absolute -top-4 -left-4 w-full h-full rounded-2xl border border-gold-400/10 -z-10" />
               </div>
             </div>
             {/* Bio */}
@@ -100,7 +92,7 @@ export default function About() {
               <h3 className="font-serif text-4xl font-bold text-gold-100 mb-2">Elena Ghitza</h3>
               <p className="text-gold-400 font-body tracking-wide mb-6">Founder & Head Teacher · e4chess Academy</p>
               <div className="divider-gold mb-8" style={{ margin: '0 0 2rem 0' }} />
-              <div className="space-y-4 text-gold-100/60 font-body leading-relaxed mb-8">
+              <div className="space-y-4 text-gold-100/78 font-body leading-relaxed mb-8">
                 <p>
                   Elena Ghitza is a FIDE Instructor, National Chess Arbiter, and the Founder & Head Teacher of e4chess Academy.
                 </p>

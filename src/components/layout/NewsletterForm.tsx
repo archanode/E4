@@ -2,6 +2,7 @@ import { useState } from 'react'
 import NetlifyFormFields from '../forms/NetlifyFormFields'
 import { CONTACT_EMAIL } from '../../data/contact'
 import { formFields, submitNetlifyForm, type FormStatus } from '../../lib/netlifyForms'
+import { Icon } from '../ui/Icon'
 
 const FORM_NAME = 'newsletter'
 
@@ -17,7 +18,7 @@ export default function NewsletterForm(): React.JSX.Element {
   }
 
   if (status === 'success') {
-    return <p className="text-xs text-gold-100/60 font-body">Thank you. You are on the list.</p>
+    return <p className="text-xs text-gold-100/78 font-body">Thank you. You are on the list.</p>
   }
 
   return (
@@ -37,19 +38,19 @@ export default function NewsletterForm(): React.JSX.Element {
           required
           aria-label="Your email"
           placeholder="Your email"
-          className="flex-1 bg-dark-800 border border-gold-400/20 px-3 py-2 text-xs text-gold-100/80 placeholder-gold-100/30 focus:outline-none focus:border-gold-400/50 font-body"
+          className="input-luxury flex-1 min-w-0 !py-2.5 !text-sm"
         />
         <button
           type="submit"
           disabled={status === 'sending'}
           aria-label="Subscribe"
-          className="px-4 py-2 bg-gold-400 text-dark-900 text-xs font-bold font-body hover:bg-gold-300 transition-colors disabled:opacity-60"
+          className="btn-primary !p-0 w-11 h-11 shrink-0 disabled:opacity-60"
         >
-          →
+          <Icon name="arrowRight" className="w-5 h-5" />
         </button>
       </form>
       {status === 'error' && (
-        <p role="alert" className="text-xs text-red-400 font-body mt-2">
+        <p role="alert" className="text-xs text-rose-300 font-body mt-2">
           Sorry, that did not work. Please email us at {CONTACT_EMAIL}.
         </p>
       )}

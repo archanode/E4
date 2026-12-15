@@ -1,6 +1,9 @@
 import { useParams, Link } from 'react-router-dom'
 import { findCourse } from '../data/courses'
 import NotFound from './NotFound'
+import PageHero from '../components/ui/PageHero'
+import { Diamond } from '../components/ui/Icon'
+import { IconBadge } from '../components/ui/Icon'
 
 export default function CourseDetail() {
   const { id } = useParams()
@@ -19,22 +22,14 @@ export default function CourseDetail() {
   ]
 
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="py-20 px-6 text-center bg-dark-800 relative">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)]" />
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <span className="text-6xl opacity-50 block mb-4">{course.icon}</span>
-          <p className="section-label mb-4">{course.level}</p>
-          <h1 className="section-title mb-6">{course.title}</h1>
-          <div className="divider-gold mb-6" />
-          <p className="text-gold-100/55 font-body leading-relaxed">{course.desc}</p>
-        </div>
-      </section>
+    <div>
+      <PageHero top={<IconBadge name={course.icon} size="lg" />} label={course.level} title={course.title}>
+        {course.desc}
+      </PageHero>
 
       {/* Key facts */}
       <section className="py-16 px-6">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {facts.map((f) => (
             <div key={f.label} className="card-luxury p-6 text-center">
               <span className="text-xs text-gold-400 uppercase tracking-widest font-body block mb-2">{f.label}</span>
@@ -54,8 +49,8 @@ export default function CourseDetail() {
           </div>
           <ul className="card-luxury p-8 space-y-3">
             {course.highlights.map((h) => (
-              <li key={h} className="flex items-start gap-3 text-sm text-gold-100/65 font-body">
-                <span className="text-gold-400 shrink-0 mt-0.5">✦</span>
+              <li key={h} className="flex items-start gap-3 text-sm text-gold-100/80 font-body">
+                <Diamond />
                 {h}
               </li>
             ))}
@@ -69,7 +64,7 @@ export default function CourseDetail() {
           <p className="section-label mb-4">Not Sure Where to Start?</p>
           <h2 className="section-title mb-6">Book a Free First Lesson</h2>
           <div className="divider-gold mb-8" />
-          <p className="text-gold-100/55 font-body mb-8 leading-relaxed">
+          <p className="text-gold-100/75 font-body mb-8 leading-relaxed">
             Your first lesson is on us. We'll get to know your level and find the perfect program for your goals.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

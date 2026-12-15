@@ -3,22 +3,19 @@ import logo from '../../assets/brand/e4-logo.webp'
 import NewsletterForm from './NewsletterForm'
 import { openCookieSettings } from '../../analytics/gtag'
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, SOCIAL_LINKS } from '../../data/contact'
+import { Icon, type IconName } from '../ui/Icon'
 
 export default function Footer() {
   return (
-    <footer className="bg-dark-950 border-t border-gold-400/15">
+    <footer className="bg-dark-950 border-t border-gold-400/25">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
         {/* Brand */}
         <div className="lg:col-span-1">
-          <Link to="/" className="flex items-center gap-3 mb-6">
-            <img src={logo} alt="E4 Chess Academy" className="h-16 w-auto object-contain" />
-            <div>
-              <span className="block font-serif text-2xl font-bold gold-gradient leading-none">E4</span>
-              <span className="block text-xs tracking-widest text-gold-400/70 uppercase font-body">Chess Academy</span>
-            </div>
+          <Link to="/" aria-label="E4 Chess Academy, home" className="inline-block mb-6">
+            <img src={logo} alt="E4 Chess Academy — Think · Plan · Win" width={533} height={442} className="h-28 w-auto object-contain" />
           </Link>
-          <p className="text-sm text-gold-100/50 font-body leading-relaxed mb-6">
+          <p className="text-sm text-gold-100/72 font-body leading-relaxed mb-6">
             Where mastery meets elegance. Elevating chess education through world-class coaching and structured learning.
           </p>
           <div className="flex gap-4">
@@ -28,9 +25,10 @@ export default function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 border border-gold-400/25 flex items-center justify-center text-gold-400/60 hover:text-gold-400 hover:border-gold-400/60 transition-colors"
+                aria-label={s.label}
+                className="w-11 h-11 rounded-full border border-gold-400/50 flex items-center justify-center text-gold-400 hover:bg-gold-400/15 transition-colors"
               >
-                <span className="text-xs uppercase">{s.label[0]}</span>
+                <Icon name={s.label.toLowerCase() as IconName} className="w-5 h-5" />
               </a>
             ))}
           </div>
@@ -47,7 +45,7 @@ export default function Footer() {
               { label: 'Schedule', to: '/schedule' },
             ].map((l) => (
               <li key={l.label}>
-                <Link to={l.to} className="text-sm text-gold-100/55 hover:text-gold-400 font-body transition-colors">
+                <Link to={l.to} className="text-sm text-gold-100/75 hover:text-gold-400 font-body transition-colors">
                   {l.label}
                 </Link>
               </li>
@@ -65,7 +63,7 @@ export default function Footer() {
               { label: 'Student Portal', to: '/portal' },
             ].map((l) => (
               <li key={l.label}>
-                <Link to={l.to} className="text-sm text-gold-100/55 hover:text-gold-400 font-body transition-colors">
+                <Link to={l.to} className="text-sm text-gold-100/75 hover:text-gold-400 font-body transition-colors">
                   {l.label}
                 </Link>
               </li>
@@ -76,15 +74,15 @@ export default function Footer() {
         {/* Contact */}
         <div>
           <h4 className="font-serif text-gold-400 text-sm tracking-widest uppercase mb-6">Contact</h4>
-          <ul className="space-y-4 text-sm font-body text-gold-100/55">
+          <ul className="space-y-4 text-sm font-body text-gold-100/75">
             <li className="flex gap-3">
-              <span className="text-gold-400 mt-0.5">✦</span>
+              <Icon name="mail" className="w-5 h-5 text-gold-400 shrink-0" />
               <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-gold-400 transition-colors">
                 {CONTACT_EMAIL}
               </a>
             </li>
             <li className="flex gap-3">
-              <span className="text-gold-400 mt-0.5">✦</span>
+              <Icon name="phone" className="w-5 h-5 text-gold-400 shrink-0" />
               <a href={`tel:${CONTACT_PHONE_TEL}`} className="hover:text-gold-400 transition-colors">
                 {CONTACT_PHONE_DISPLAY}
               </a>
@@ -92,31 +90,31 @@ export default function Footer() {
           </ul>
 
           <div className="mt-8">
-            <p className="text-xs text-gold-100/40 font-body mb-3 uppercase tracking-widest">Newsletter</p>
+            <p className="text-xs text-gold-100/80 font-body mb-3 uppercase tracking-widest">Newsletter</p>
             <NewsletterForm />
           </div>
         </div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-gold-400/10 max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p className="text-xs text-gold-100/30 font-body">
+      <div className="border-t border-gold-400/15 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p className="text-xs text-gold-100/60 font-body">
           © {new Date().getFullYear()} E4 Chess Academy. All rights reserved.
         </p>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           {/* Terms of Service link removed until terms exist. */}
           {[
             { label: 'Privacy Policy', to: '/privacy' },
             { label: 'Cookie Policy', to: '/cookies' },
           ].map((l) => (
-            <Link key={l.to} to={l.to} className="text-xs text-gold-100/30 hover:text-gold-400 font-body transition-colors">
+            <Link key={l.to} to={l.to} className="text-xs text-gold-100/60 hover:text-gold-400 font-body transition-colors">
               {l.label}
             </Link>
           ))}
           <button
             type="button"
             onClick={openCookieSettings}
-            className="text-xs text-gold-100/30 hover:text-gold-400 font-body transition-colors"
+            className="text-xs text-gold-100/60 hover:text-gold-400 font-body transition-colors"
           >
             Cookie settings
           </button>

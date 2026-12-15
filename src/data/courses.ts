@@ -10,7 +10,8 @@ export interface Course {
   lessons: string
   price: string
   priceNote: string
-  icon: string
+  /** Gold outline chess-piece icon shown on the course cards. */
+  icon: 'pawn' | 'knight' | 'queen'
   format: string
   ageGroup: string
   highlights: string[]
@@ -26,7 +27,7 @@ export const courses: Course[] = [
     lessons: '12 lessons',
     price: '€300',
     priceNote: '',
-    icon: '♙',
+    icon: 'pawn',
     format: 'Online / Offline',
     ageGroup: '6+ (kids, teens, adults)',
     highlights: [
@@ -48,7 +49,7 @@ export const courses: Course[] = [
     lessons: '16 lessons',
     price: '€400',
     priceNote: '',
-    icon: '♞',
+    icon: 'knight',
     format: 'Online / Offline / Hybrid',
     ageGroup: '8+ (kids with basics & adults)',
     highlights: [
@@ -70,7 +71,7 @@ export const courses: Course[] = [
     lessons: '20 lessons',
     price: '€500',
     priceNote: '',
-    icon: '♛',
+    icon: 'queen',
     format: 'Online / Offline (1-on-1 or small groups)',
     ageGroup: '10+ (or strong younger players)',
     highlights: [

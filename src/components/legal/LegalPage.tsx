@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { Diamond } from '../ui/Icon'
+import PageHero from '../ui/PageHero'
 
 interface LegalPageProps {
   label: string
@@ -10,18 +12,12 @@ interface LegalPageProps {
 /** Shared shell for plain text pages (privacy, cookies): hero + readable column. */
 export function LegalPage({ label, title, updated, children }: LegalPageProps): React.JSX.Element {
   return (
-    <div className="pt-20">
-      <section className="py-20 px-6 text-center bg-dark-800 relative">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)]" />
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <p className="section-label mb-4">{label}</p>
-          <h1 className="section-title mb-6">{title}</h1>
-          <div className="divider-gold mb-6" />
-          <p className="text-gold-100/55 font-body text-sm">Last updated: {updated}</p>
-        </div>
-      </section>
-      <section className="py-16 px-6">
-        <div className="max-w-3xl mx-auto space-y-10 text-gold-100/65 font-body leading-relaxed">{children}</div>
+    <div>
+      <PageHero label={label} title={title}>
+        <span className="text-sm">Last updated: {updated}</span>
+      </PageHero>
+      <section className="py-12 sm:py-16 px-5 sm:px-6">
+        <div className="max-w-3xl mx-auto space-y-10 text-gold-100/80 font-body leading-relaxed">{children}</div>
       </section>
     </div>
   )
@@ -48,7 +44,7 @@ export function LegalList({ children }: { children: ReactNode }): React.JSX.Elem
 export function LegalItem({ children }: { children: ReactNode }): React.JSX.Element {
   return (
     <li className="flex items-start gap-3">
-      <span className="text-gold-400 shrink-0 mt-0.5">✦</span>
+      <Diamond />
       <span>{children}</span>
     </li>
   )

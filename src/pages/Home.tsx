@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Hero from '../components/home/Hero'
+import { Icon, IconBadge, Star, type IconName } from '../components/ui/Icon'
 
 const courses = [
   {
@@ -8,7 +9,7 @@ const courses = [
     desc: 'Master the rules, basic tactics, and fundamental strategies to start your chess journey.',
     duration: '8 weeks',
     lessons: 16,
-    icon: '♙',
+    icon: 'pawn' as IconName,
   },
   {
     level: 'Intermediate',
@@ -16,7 +17,7 @@ const courses = [
     desc: 'Sharpen your tactics with patterns, combinations, and positional understanding.',
     duration: '12 weeks',
     lessons: 24,
-    icon: '♞',
+    icon: 'knight' as IconName,
   },
   {
     level: 'Advanced',
@@ -24,7 +25,7 @@ const courses = [
     desc: 'Deep dive into advanced strategy, endgames, and opening theory at a high level.',
     duration: '16 weeks',
     lessons: 32,
-    icon: '♛',
+    icon: 'queen' as IconName,
   },
 ]
 
@@ -64,12 +65,12 @@ export default function Home() {
               <span className="gold-gradient">Excellence</span>
             </h2>
             <div className="divider-gold mb-8" style={{ margin: '0 0 2rem 0' }} />
-            <p className="text-gold-100/60 font-body leading-relaxed mb-6">
+            <p className="text-gold-100/78 font-body leading-relaxed mb-6">
               E4 Chess Academy was founded on the belief that chess is more than a game — it is a discipline that builds
               focus, strategic thinking, and resilience. Our expert teachers bring
               world-class instruction to students of all ages and levels.
             </p>
-            <p className="text-gold-100/60 font-body leading-relaxed mb-10">
+            <p className="text-gold-100/78 font-body leading-relaxed mb-10">
               Whether you're picking up a chess piece for the first time or preparing for your next rated tournament,
               our structured programs and personalised coaching will take your game to the next level.
             </p>
@@ -83,14 +84,14 @@ export default function Home() {
             <div className="relative w-72 h-72 md:w-96 md:h-96">
               {/* Decorative chess board */}
               <div
-                className="w-full h-full opacity-20 border border-gold-400/30"
+                className="w-full h-full opacity-25 border border-gold-400/30 rounded-xl"
                 style={{
                   backgroundImage: `repeating-conic-gradient(rgba(212,175,55,0.15) 0% 25%, transparent 0% 50%)`,
                   backgroundSize: '12.5% 12.5%',
                 }}
               />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-9xl opacity-30 text-gold-400">♛</span>
+              <div className="absolute inset-0 flex items-center justify-center text-e4-gold/45">
+                <Icon name="queen" className="w-40 h-40" strokeWidth={1} />
               </div>
               <div className="absolute -inset-4 border border-gold-400/10" />
               <div className="absolute -inset-8 border border-gold-400/5" />
@@ -106,7 +107,7 @@ export default function Home() {
             <p className="section-label mb-4">Learn & Grow</p>
             <h2 className="section-title mb-4">Our Programs</h2>
             <div className="divider-gold mb-6" />
-            <p className="text-gold-100/50 font-body max-w-2xl mx-auto">
+            <p className="text-gold-100/72 font-body max-w-2xl mx-auto">
               Structured curricula designed by Grandmasters — from complete beginner to tournament competitor.
             </p>
           </div>
@@ -114,10 +115,10 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {courses.map((c) => (
               <div key={c.title} className="card-luxury p-6 flex flex-col">
-                <div className="text-5xl mb-4 opacity-60">{c.icon}</div>
+                <div className="mb-5"><IconBadge name={c.icon} /></div>
                 <span className="section-label text-xs mb-2">{c.level}</span>
                 <h3 className="font-serif text-xl font-bold text-gold-100 mb-3">{c.title}</h3>
-                <p className="text-sm text-gold-100/50 font-body leading-relaxed mb-6 flex-1">{c.desc}</p>
+                <p className="text-sm text-gold-100/72 font-body leading-relaxed mb-6 flex-1">{c.desc}</p>
                 <div className="flex justify-between text-xs text-gold-400/60 font-body mb-6 border-t border-gold-400/10 pt-4">
                   <span>{c.duration}</span>
                   <span>{c.lessons} lessons</span>
@@ -147,18 +148,18 @@ export default function Home() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { icon: '♛', title: 'Expert Instruction', desc: 'Learn directly from a titled player with years of competitive and teaching experience.' },
-              { icon: '♟', title: 'Structured Curriculum', desc: 'Every program follows a proven, GM-designed curriculum that builds skills systematically.' },
-              { icon: '🏆', title: 'Tournament Pathway', desc: 'We prepare students for competitive play — from local club tournaments to FIDE-rated events.' },
-              { icon: '🎯', title: 'Personalised Coaching', desc: 'Individual sessions tailored to your specific strengths, weaknesses, and goals.' },
-              { icon: '💻', title: 'Online Lessons', desc: 'All lessons are conducted online via video — train from anywhere in the world, on your schedule.' },
-              { icon: '📊', title: 'Progress Tracking', desc: 'Monitor your improvement with detailed game analysis, performance reports, and milestone tracking.' },
+              { icon: 'mortarboard' as IconName, title: 'Expert Instruction', desc: 'Learn directly from a titled player with years of competitive and teaching experience.' },
+              { icon: 'book' as IconName, title: 'Structured Curriculum', desc: 'Every program follows a proven, GM-designed curriculum that builds skills systematically.' },
+              { icon: 'trophy' as IconName, title: 'Tournament Pathway', desc: 'We prepare students for competitive play — from local club tournaments to FIDE-rated events.' },
+              { icon: 'target' as IconName, title: 'Personalised Coaching', desc: 'Individual sessions tailored to your specific strengths, weaknesses, and goals.' },
+              { icon: 'laptop' as IconName, title: 'Online Lessons', desc: 'All lessons are conducted online via video — train from anywhere in the world, on your schedule.' },
+              { icon: 'chart' as IconName, title: 'Progress Tracking', desc: 'Monitor your improvement with detailed game analysis, performance reports, and milestone tracking.' },
             ].map((f) => (
               <div key={f.title} className="card-luxury p-7 flex gap-5">
-                <div className="text-3xl shrink-0 mt-1">{f.icon}</div>
+                <IconBadge name={f.icon} />
                 <div>
                   <h3 className="font-serif text-lg font-bold text-gold-100 mb-2">{f.title}</h3>
-                  <p className="text-sm text-gold-100/50 font-body leading-relaxed">{f.desc}</p>
+                  <p className="text-sm text-gold-100/72 font-body leading-relaxed">{f.desc}</p>
                 </div>
               </div>
             ))}
@@ -177,12 +178,12 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((t) => (
               <div key={t.name} className="card-luxury p-8 flex flex-col">
-                <div className="flex gap-1 mb-6">
+                <div className="flex gap-1 mb-6" role="img" aria-label={`${t.rating} out of 5 stars`}>
                   {Array.from({ length: t.rating }).map((_, i) => (
-                    <span key={i} className="text-gold-400 text-sm">★</span>
+                    <Star key={i} />
                   ))}
                 </div>
-                <p className="text-gold-100/65 font-body leading-relaxed italic flex-1 mb-8">"{t.quote}"</p>
+                <p className="text-gold-100/80 font-body leading-relaxed italic flex-1 mb-8">"{t.quote}"</p>
                 <div className="border-t border-gold-400/15 pt-6">
                   <div className="font-serif font-bold text-gold-100">{t.name}</div>
                   <div className="text-xs text-gold-400/60 font-body tracking-wide mt-1">{t.title}</div>
@@ -203,7 +204,7 @@ export default function Home() {
             <span className="gold-gradient">Your Game?</span>
           </h2>
           <div className="divider-gold mb-8" />
-          <p className="text-gold-100/55 font-body leading-relaxed mb-10 max-w-xl mx-auto">
+          <p className="text-gold-100/75 font-body leading-relaxed mb-10 max-w-xl mx-auto">
             Join hundreds of students who have transformed their chess with E4 Academy's world-class coaching.
             Your first move starts here.
           </p>

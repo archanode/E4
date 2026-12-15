@@ -55,6 +55,7 @@
     font-family: 'Lato', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: lining-nums;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -114,6 +115,7 @@
     font-weight: 700;
     font-size: 1rem;
     letter-spacing: 0.01em;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
   }
@@ -143,6 +145,7 @@
     font-weight: 700;
     font-size: 1rem;
     letter-spacing: 0.01em;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
   }
@@ -180,6 +183,103 @@
     border-color: rgba(223, 192, 128, 0.4);
     box-shadow: 0 20px 40px rgba(0, 20, 24, 0.45), 0 0 0 1px rgba(223, 192, 128, 0.1);
     transform: translateY(-4px);
+  }
+
+  /* Form fields */
+  .input-luxury {
+    width: 100%;
+    background: rgba(0, 38, 43, 0.55);
+    border: 1px solid rgba(223, 192, 128, 0.35);
+    border-radius: 0.625rem;
+    padding: 0.8rem 1rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: #f8f3e9;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .input-luxury::placeholder {
+    color: rgba(248, 243, 233, 0.5);
+  }
+
+  .input-luxury:focus {
+    outline: none;
+    border-color: #dfc080;
+    box-shadow: 0 0 0 3px rgba(223, 192, 128, 0.2);
+  }
+
+  select.input-luxury option {
+    background: #00323a;
+    color: #f8f3e9;
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #dfc080;
+  }
+
+  /* Filter / choice pills */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid rgba(223, 192, 128, 0.4);
+    border-radius: 9999px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(248, 243, 233, 0.85);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .chip:hover {
+    border-color: #dfc080;
+    color: #f8f3e9;
+  }
+
+  .chip-active,
+  .chip-active:hover {
+    background: linear-gradient(180deg, #ebd29a 0%, #dfc080 45%, #cda862 100%);
+    border-color: transparent;
+    color: #00383f;
+  }
+
+  /* Choice tiles (registration level and plan) */
+  .choice {
+    border: 1px solid rgba(223, 192, 128, 0.3);
+    border-radius: 0.75rem;
+    color: rgba(248, 243, 233, 0.85);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .choice:hover {
+    border-color: rgba(223, 192, 128, 0.6);
+  }
+
+  .choice-active,
+  .choice-active:hover {
+    border-color: #dfc080;
+    background: rgba(223, 192, 128, 0.12);
+    color: #dfc080;
+  }
+
+  /* Full-page teal background for sign-in and enrolment */
+  .page-teal {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 20%, rgba(16, 154, 160, 0.4) 0%, rgba(16, 154, 160, 0) 70%),
+      linear-gradient(170deg, #013538 0%, #00454b 45%, #005a60 70%, #00383f 100%);
   }
 
   .divider-gold {
