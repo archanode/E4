@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../../assets/logos/logo-removebg.png'
+import logo from '../../assets/brand/e4-logo.webp'
 import NewsletterForm from './NewsletterForm'
 import { openCookieSettings } from '../../analytics/gtag'
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, SOCIAL_LINKS } from '../../data/contact'

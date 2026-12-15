@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/logos/logo-removebg.png'
+import Hero from '../components/home/Hero'
 
 const courses = [
   {
@@ -52,61 +52,7 @@ const testimonials = [
 export default function Home() {
   return (
     <div className="overflow-hidden">
-      {/* ─── HERO ─── */}
-      <section className="relative min-h-screen flex items-center justify-center text-center px-6">
-        {/* Background pattern */}
-        <div
-          className="absolute inset-0 opacity-5"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4af37' fill-opacity='1'%3E%3Crect x='0' y='0' width='30' height='30'/%3E%3Crect x='30' y='30' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E")`,
-            backgroundSize: '60px 60px',
-          }}
-        />
-        {/* Gold radial glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.08)_0%,transparent_70%)]" />
-
-        <div className="relative z-10 max-w-4xl mx-auto">
-          {/* Logo */}
-          <div className="flex justify-center mb-8">
-            <img
-              src={logo}
-              alt="E4 Chess Academy"
-              className="h-40 w-auto object-contain drop-shadow-[0_0_40px_rgba(212,175,55,0.3)]"
-            />
-          </div>
-
-          <div className="divider-gold mb-8" />
-
-          <p className="section-label mb-4">Welcome to</p>
-          <h1 className="font-serif text-5xl md:text-7xl font-bold leading-tight mb-6">
-            <span className="gold-gradient">E4 Chess</span>
-            <br />
-            <span className="text-gold-100">Academy</span>
-          </h1>
-          <p className="text-lg md:text-xl text-gold-100/60 font-body font-light max-w-2xl mx-auto leading-relaxed mb-10">
-            Where mastery meets elegance. Premium chess education — shaping champions at every level.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/courses" className="btn-primary">
-              Explore Programs
-            </Link>
-            <Link to="/coaching" className="btn-outline">
-              Book a Lesson
-            </Link>
-          </div>
-
-          <div className="divider-gold mt-12" />
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-          <span className="text-xs text-gold-400/40 font-body tracking-widest uppercase">Scroll</span>
-          <svg className="w-4 h-4 text-gold-400/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-      </section>
+      <Hero />
 
       {/* ─── ABOUT SNIPPET ─── */}
       <section className="py-24 px-6">
@@ -165,7 +111,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {courses.map((c) => (
               <div key={c.title} className="card-luxury p-6 flex flex-col">
                 <div className="text-5xl mb-4 opacity-60">{c.icon}</div>

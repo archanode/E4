@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import logo from '../assets/logos/logo.jpeg'
+import logo from '../assets/brand/e4-logo.webp'
 import NetlifyFormFields from '../components/forms/NetlifyFormFields'
 import { CONTACT_EMAIL } from '../data/contact'
 import { trackEvent } from '../analytics/gtag'
