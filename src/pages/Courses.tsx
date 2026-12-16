@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PriceTag from '../components/ui/PriceTag'
 import { Link } from 'react-router-dom'
 import { courses } from '../data/courses'
 import PageHero from '../components/ui/PageHero'
@@ -64,7 +65,7 @@ export default function Courses() {
                 </div>
                 <div className="flex items-center justify-between mt-auto">
                   <div>
-                    <span className="font-serif text-xl font-bold gold-gradient">{c.price}</span>
+                    <PriceTag price={c.price} fullPrice={c.fullPrice} size="sm" />
                     {c.priceNote && <p className="text-xs text-gold-100/80 font-body mt-0.5">{c.priceNote}</p>}
                   </div>
                   <Link to={`/courses/${c.id}`} className="btn-primary text-xs py-2.5 px-5">

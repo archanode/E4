@@ -1,27 +1,33 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/ui/PageHero'
+import PriceTag from '../components/ui/PriceTag'
+import { PRIVATE_LESSON_PRICE, PRIVATE_PACKAGE } from '../data/pricing'
 import { Diamond } from '../components/ui/Icon'
 import { IconBadge, type IconName } from '../components/ui/Icon'
 
+// The 4-lesson package is the entry point; single lessons are top-ups for
+// students who already bought a course or the package.
 const packages = [
+  {
+    title: '4-Lesson Package',
+    icon: 'queen' as IconName,
+    price: PRIVATE_PACKAGE.price,
+    fullPrice: PRIVATE_PACKAGE.fullPrice,
+    per: `${PRIVATE_PACKAGE.lessons} lessons`,
+    desc: 'Four private lessons, the best way to start one-to-one coaching and improve your game consistently.',
+    features: ['4 × 60-minute lessons', 'Custom study plan', 'Ongoing game analysis', 'Progress notes after each session', 'WhatsApp support'],
+    cta: 'Get the Package',
+    featured: true,
+  },
   {
     title: 'Single Lesson',
     icon: 'pawn' as IconName,
-    price: 30,
+    price: PRIVATE_LESSON_PRICE,
     per: 'lesson',
-    desc: 'A one-off private lesson — perfect for trying our teaching style or working on a specific topic.',
+    desc: 'Extra private lessons for enrolled students. Available once you have bought a group course or the 4-lesson package.',
     features: ['60-minute session', 'Any topic of your choice', 'Game analysis included', 'Session recording available', 'Progress notes after each session'],
     cta: 'Book a Lesson',
-  },
-  {
-    title: 'Monthly Intensive',
-    icon: 'queen' as IconName,
-    price: 120,
-    per: 'month',
-    desc: 'Four private lessons per month — the fastest way to improve your game consistently.',
-    features: ['4 × 60-minute lessons', 'Custom study plan', 'Ongoing game analysis', 'Progress notes after each session', 'WhatsApp support'],
-    cta: 'Start Monthly',
-    featured: true,
+    note: 'For enrolled students only',
   },
 ]
 
@@ -79,10 +85,8 @@ export default function Coaching() {
                   <div className="flex justify-center mb-5"><IconBadge name={p.icon} /></div>
                   <h3 className="font-serif text-2xl font-bold text-gold-100 mb-2">{p.title}</h3>
                   <p className="text-sm text-gold-100/72 font-body mb-6">{p.desc}</p>
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="font-serif text-4xl font-bold gold-gradient">€{p.price}</span>
-                    <span className="text-sm text-gold-100/80 font-body">/{p.per}</span>
-                  </div>
+                  <PriceTag price={p.price} fullPrice={p.fullPrice} per={p.per} size="lg" align="center" />
+                  {p.note && <p className="mt-3 text-xs uppercase tracking-widest text-e4-gold font-body">{p.note}</p>}
                 </div>
                 <div className="p-8 flex flex-col flex-1">
                   <ul className="space-y-3 mb-8 flex-1">

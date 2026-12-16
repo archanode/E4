@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { findCourse } from '../data/courses'
 import NotFound from './NotFound'
+import PriceTag from '../components/ui/PriceTag'
 import PageHero from '../components/ui/PageHero'
 import { Diamond } from '../components/ui/Icon'
 import { IconBadge } from '../components/ui/Icon'
@@ -16,7 +17,7 @@ export default function CourseDetail() {
   const facts = [
     { label: 'Duration', value: course.duration },
     { label: 'Lessons', value: course.lessons },
-    { label: 'Price', value: course.price },
+    { label: 'Price', value: <PriceTag price={course.price} fullPrice={course.fullPrice} size="sm" align="center" /> },
     { label: 'Format', value: course.format },
     { label: 'Age Group', value: course.ageGroup },
   ]
@@ -33,7 +34,7 @@ export default function CourseDetail() {
           {facts.map((f) => (
             <div key={f.label} className="card-luxury p-6 text-center">
               <span className="text-xs text-gold-400 uppercase tracking-widest font-body block mb-2">{f.label}</span>
-              <span className="text-sm text-gold-100/70 font-body">{f.value}</span>
+              <div className="text-sm text-gold-100/70 font-body">{f.value}</div>
             </div>
           ))}
         </div>

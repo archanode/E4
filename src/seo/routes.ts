@@ -21,11 +21,11 @@ const SUFFIX = ' | E4 Chess Academy'
 
 const courseDescriptions: Record<string, string> = {
   'chess-foundations':
-    'Beginners chess course for ages 6+: 12 lessons over 6–8 weeks covering rules, checkmate patterns, opening principles and basic tactics. €300, online or offline.',
+    'Beginners chess course for ages 6+: 12 lessons over 3 months covering rules, checkmate patterns, opening principles and basic tactics. €250, online or offline.',
   'intermediate-tactics':
-    'Intermediate chess course for ages 8+: 16 lessons over 8–10 weeks on openings, tactics, calculation, pawn structures, endgames. €400, online, offline, hybrid.',
+    'Intermediate chess course for ages 8+: 24 lessons over 6 months on openings, tactics, calculation, pawn structures, endgames. €460, save 8%. Online or offline.',
   'advanced-strategy':
-    'Advanced chess course for ages 10+: 20 lessons over 10–12 weeks on deep calculation, positional play, advanced endgames and tournament preparation. €500.',
+    'Advanced chess course for ages 10+: 36 lessons over 9 months on deep calculation, positional play, endgames and tournament preparation. €675, save 10%.',
 }
 
 function courseRoute(course: Course): RouteMeta {
@@ -70,7 +70,7 @@ export const routes: RouteMeta[] = [
     path: '/coaching',
     title: `Private Online Chess Lessons${SUFFIX}`,
     description:
-      'Private online chess lessons tailored to your level, goals and schedule. Single lessons from €30 or four lessons a month for €120. Your first lesson is free.',
+      'Private online chess lessons tailored to your level and goals. Start with a 4-lesson package for €120 (save 14%), then single lessons at €35. First lesson free.',
     ogType: 'website',
     sitemap: true,
   },

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import Hero from '../components/home/Hero'
+import PriceTag from '../components/ui/PriceTag'
+import { findCourse } from '../data/courses'
 import { Icon, IconBadge, Star, type IconName } from '../components/ui/Icon'
 
 const courses = [
@@ -7,24 +9,21 @@ const courses = [
     level: 'Beginner',
     title: 'Chess Foundations',
     desc: 'Master the rules, basic tactics, and fundamental strategies to start your chess journey.',
-    duration: '8 weeks',
-    lessons: 16,
+    courseId: 'chess-foundations',
     icon: 'pawn' as IconName,
   },
   {
     level: 'Intermediate',
     title: 'Tactical Mastery',
     desc: 'Sharpen your tactics with patterns, combinations, and positional understanding.',
-    duration: '12 weeks',
-    lessons: 24,
+    courseId: 'intermediate-tactics',
     icon: 'knight' as IconName,
   },
   {
     level: 'Advanced',
     title: 'Strategic Excellence',
     desc: 'Deep dive into advanced strategy, endgames, and opening theory at a high level.',
-    duration: '16 weeks',
-    lessons: 32,
+    courseId: 'advanced-strategy',
     icon: 'queen' as IconName,
   },
 ]
@@ -113,21 +112,30 @@ export default function Home() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {courses.map((c) => (
+            {courses.map((c) => {
+              // Duration, lessons and price come from the shared course data.
+              const course = findCourse(c.courseId)
+              return (
               <div key={c.title} className="card-luxury p-6 flex flex-col">
                 <div className="mb-5"><IconBadge name={c.icon} /></div>
                 <span className="section-label text-xs mb-2">{c.level}</span>
                 <h3 className="font-serif text-xl font-bold text-gold-100 mb-3">{c.title}</h3>
                 <p className="text-sm text-gold-100/72 font-body leading-relaxed mb-6 flex-1">{c.desc}</p>
-                <div className="flex justify-between text-xs text-gold-400/60 font-body mb-6 border-t border-gold-400/10 pt-4">
-                  <span>{c.duration}</span>
-                  <span>{c.lessons} lessons</span>
-                </div>
+                {course && (
+                  <div className="border-t border-gold-400/10 pt-4 mb-6">
+                    <div className="flex justify-between text-xs text-gold-400/80 font-body mb-3">
+                      <span>{course.duration}</span>
+                      <span>{course.lessons}</span>
+                    </div>
+                    <PriceTag price={course.price} fullPrice={course.fullPrice} size="sm" />
+                  </div>
+                )}
                 <Link to="/courses" className="btn-primary text-xs py-2.5 text-center">
                   Learn More
                 </Link>
               </div>
-            ))}
+              )
+            })}
           </div>
 
           <div className="text-center mt-10">

@@ -6,6 +6,21 @@ import { CONTACT_EMAIL } from '../data/contact'
 import { trackEvent } from '../analytics/gtag'
 import { HONEYPOT_FIELD, submitNetlifyForm, type FormStatus } from '../lib/netlifyForms'
 import { Icon, IconBadge } from '../components/ui/Icon'
+import PriceTag from '../components/ui/PriceTag'
+import { courses } from '../data/courses'
+import { PRIVATE_LESSON_PRICE, PRIVATE_PACKAGE, formatEuro } from '../data/pricing'
+
+// What a new student can enrol in: the group courses or the private 4-lesson package.
+// Single private lessons are not offered here; they need an existing enrolment.
+const ENROLMENT_PLANS = [
+  ...courses.map((c) => ({ name: c.title, detail: `${c.lessons} · ${c.duration}`, price: c.price, fullPrice: c.fullPrice })),
+  {
+    name: PRIVATE_PACKAGE.name,
+    detail: `${PRIVATE_PACKAGE.lessons} private lessons`,
+    price: PRIVATE_PACKAGE.price,
+    fullPrice: PRIVATE_PACKAGE.fullPrice,
+  },
+]
 
 const FORM_NAME = 'enrolment'
 // Every field sent on the final step. Netlify only stores fields that exist in
@@ -153,23 +168,25 @@ export default function Register() {
               <NetlifyFormFields formName={FORM_NAME} />
               <h2 className="font-serif text-xl font-bold text-gold-100 mb-6">Choose Your Plan</h2>
               <div className="space-y-3">
-                {[
-                  { name: 'Explorer', price: '€49/mo' },
-                  { name: 'Scholar', price: '€99/mo' },
-                  { name: 'Master', price: '€199/mo' },
-                ].map((p) => (
+                {ENROLMENT_PLANS.map((p) => (
                   <button
                     key={p.name}
                     type="button"
                     onClick={() => setForm({ ...form, plan: p.name })}
                     aria-pressed={form.plan === p.name}
-                    className={`choice w-full flex justify-between items-center py-4 px-5 font-body ${form.plan === p.name ? 'choice-active' : ''}`}
+                    className={`choice w-full flex flex-wrap justify-between items-center gap-x-4 gap-y-2 py-4 px-5 font-body text-left ${form.plan === p.name ? 'choice-active' : ''}`}
                   >
-                    <span className={`font-serif text-lg font-bold ${form.plan === p.name ? 'text-gold-400' : 'text-gold-100'}`}>{p.name}</span>
-                    <span className="text-sm text-gold-100/78">{p.price}</span>
+                    <span>
+                      <span className={`block font-serif text-lg font-bold ${form.plan === p.name ? 'text-gold-400' : 'text-gold-100'}`}>{p.name}</span>
+                      <span className="block text-xs text-gold-100/72">{p.detail}</span>
+                    </span>
+                    <PriceTag price={p.price} fullPrice={p.fullPrice} size="sm" />
                   </button>
                 ))}
               </div>
+              <p className="text-xs text-gold-100/72 font-body">
+                Single private lessons ({formatEuro(PRIVATE_LESSON_PRICE)} each) can be booked once you have joined a course or the 4-lesson package.
+              </p>
               <label className="flex items-start gap-3 cursor-pointer mt-4">
                 <input type="checkbox" checked={form.agreeTerms} onChange={(e) => setForm({ ...form, agreeTerms: e.target.checked })}
                   className="mt-1 w-4 h-4 accent-[#dfc080]" />
@@ -178,7 +195,8 @@ export default function Register() {
                   I have read the <Link to="/privacy" className="text-gold-400 hover:underline">Privacy Policy</Link>
                 </span>
               </label>
-              <div className="flex gap-4 mt-4">
+              {/* Stacked on phones: "Complete Enrollment" is too wide to sit beside "Back" at 360px. */}
+              <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 mt-4">
                 <button type="button" onClick={() => setStep(2)} className="btn-outline flex-1 justify-center"><Icon name="arrowLeft" className="w-5 h-5" /> Back</button>
                 <button type="submit" disabled={!form.plan || !form.agreeTerms || status === 'sending'} className="btn-primary flex-1 justify-center disabled:opacity-40">
                   {status === 'sending' ? 'Sending…' : 'Complete Enrollment'}
