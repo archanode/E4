@@ -86,7 +86,7 @@ export const routes: RouteMeta[] = [
     path: '/events',
     title: `Chess Tournaments and Events${SUFFIX}`,
     description:
-      'Chess tournaments, blitz nights, workshops and summer camps from E4 Chess Academy, in Malta and online. See upcoming events, entry fees and how to enter.',
+      'Chess tournaments, blitz nights, workshops and summer camps from E4 Chess Academy, in Malta and online. Dates coming soon; register your interest today.',
     ogType: 'website',
     sitemap: true,
   },

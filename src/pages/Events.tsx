@@ -31,7 +31,8 @@ function EventCard({ event }: { event: AcademyEvent }): JSX.Element {
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-gold-100">{event.title}</h3>
           </div>
         </div>
-        <p className="text-sm text-gold-100/75 font-body leading-relaxed mb-6">{event.desc}</p>
+        <p className={`text-sm text-gold-100/75 font-body leading-relaxed ${event.detailsAnnounced ? 'mb-6' : ''}`}>{event.desc}</p>
+        {event.detailsAnnounced && (
         <dl className="grid sm:grid-cols-2 gap-4 text-sm font-body">
           {facts.map((f) => (
             <div key={f.label}>
@@ -40,7 +41,9 @@ function EventCard({ event }: { event: AcademyEvent }): JSX.Element {
             </div>
           ))}
         </dl>
+        )}
       </div>
+      {event.detailsAnnounced ? (
       <div className="p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-1">
         <p className="text-xs text-gold-100/70 font-body uppercase tracking-widest">Entry fee</p>
         <p className="font-serif text-3xl font-bold gold-gradient mb-3">{event.fee === 0 ? 'Free' : formatEuro(event.fee)}</p>
@@ -48,6 +51,14 @@ function EventCard({ event }: { event: AcademyEvent }): JSX.Element {
         <p className="text-sm text-gold-100/85 font-body mb-5">{event.entryDeadline}</p>
         <Link to="/contact" className="btn-primary w-full justify-center">Enter Event</Link>
       </div>
+      ) : (
+      <div className="p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3">
+        <span className="rounded-full border border-e4-gold/60 bg-e4-gold/10 px-5 py-1.5 text-sm font-bold font-body uppercase tracking-widest text-e4-gold">
+          Coming soon
+        </span>
+        <p className="text-xs text-gold-100/70 font-body">Dates and details will be announced here.</p>
+      </div>
+      )}
     </article>
   )
 }
@@ -72,7 +83,7 @@ export default function Events(): JSX.Element {
             ))}
           </div>
           <p className="text-center text-xs text-gold-100/70 font-body mt-8">
-            Dates, venues and fees are provisional and may change. We confirm every entry by email.
+            Event dates, venues and entry fees will be announced soon. Contact us to register your interest.
           </p>
         </div>
       </section>
@@ -85,7 +96,7 @@ export default function Events(): JSX.Element {
           <div className="divider-gold mb-10" />
           <ol className="grid sm:grid-cols-3 gap-6 text-left mb-10">
             {[
-              { step: '01', title: 'Choose an event', desc: 'Pick an event above and check the date and who can play.' },
+              { step: '01', title: 'Choose an event', desc: 'Pick an event above once its dates and details are announced.' },
               { step: '02', title: 'Send your entry', desc: 'Contact us with the event name, the player’s name and age, and any rating.' },
               { step: '03', title: 'Get confirmation', desc: 'We confirm your place by email with payment and venue details.' },
             ].map((s) => (
@@ -96,7 +107,7 @@ export default function Events(): JSX.Element {
               </li>
             ))}
           </ol>
-          <Link to="/contact" className="btn-primary">Send Your Entry</Link>
+          <Link to="/contact" className="btn-primary">Register Your Interest</Link>
         </div>
       </section>
     </div>
