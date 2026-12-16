@@ -4,8 +4,6 @@ import logo from '../../assets/brand/e4-logo.webp'
 
 type NavItem = { label: string; to?: string; children?: { label: string; to: string }[] }
 
-// "Events" from the approved design is not listed yet: the site has no Events
-// page, and the brief asks for approval before a new route is introduced.
 const navLinks: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
@@ -17,6 +15,7 @@ const navLinks: NavItem[] = [
       { label: 'Schedule', to: '/schedule' },
     ],
   },
+  { label: 'Events', to: '/events' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -103,7 +102,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop navigation */}
-        <ul className={`hidden lg:flex items-center gap-[clamp(1.5rem,3vw,2.75rem)] transition-[padding] duration-500 ${expanded ? 'pt-6' : 'pt-3'}`}>
+        <ul className={`hidden lg:flex items-center gap-[clamp(1rem,calc(5vw-1.75rem),2.75rem)] transition-[padding] duration-500 ${expanded ? 'pt-6' : 'pt-3'}`}>
           {navLinks.map((link) =>
             link.children ? (
               <li

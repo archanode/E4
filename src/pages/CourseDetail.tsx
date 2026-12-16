@@ -63,13 +63,13 @@ export default function CourseDetail() {
       <section className="py-20 px-6 text-center">
         <div className="max-w-2xl mx-auto">
           <p className="section-label mb-4">Not Sure Where to Start?</p>
-          <h2 className="section-title mb-6">Book a Free First Lesson</h2>
+          <h2 className="section-title mb-6">Let Us Help You Choose</h2>
           <div className="divider-gold mb-8" />
           <p className="text-gold-100/75 font-body mb-8 leading-relaxed">
-            Your first lesson is on us. We'll get to know your level and find the perfect program for your goals.
+            Tell us about your level and goals, and we'll find the right program for you.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="btn-primary">Book a Free First Lesson</Link>
+            <Link to="/contact" className="btn-primary">Contact Us</Link>
             <Link to="/courses" className="btn-outline">Back to Courses</Link>
           </div>
         </div>

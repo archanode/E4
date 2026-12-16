@@ -22,6 +22,12 @@
   status = 301
   force = true
 
+# The old Tournaments link now lives on the Events page.
+[[redirects]]
+  from = "/tournaments"
+  to = "/events#tournament-entry"
+  status = 301
+
 # Explicit content types for crawler files.
 [[headers]]
   for = "/robots.txt"

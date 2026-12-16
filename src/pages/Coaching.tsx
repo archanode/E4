@@ -48,7 +48,7 @@ export default function Coaching() {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { step: '01', title: 'Free First Lesson', desc: 'Your first lesson is on us — we get to know your level, discuss your goals, and start playing.' },
+              { step: '01', title: 'Get in Touch', desc: 'Tell us about your level and goals, and we will recommend the right package and teacher for you.' },
               { step: '02', title: 'Custom Plan', desc: 'Your teacher builds a personalised study plan targeting your specific weaknesses and goals.' },
               { step: '03', title: 'Start Improving', desc: 'Begin your lessons and track measurable progress with regular game analysis and feedback.' },
             ].map((s) => (
@@ -129,12 +129,12 @@ export default function Coaching() {
       {/* CTA */}
       <section className="py-20 px-6 bg-dark-800 text-center">
         <div className="max-w-2xl mx-auto">
-          <h2 className="section-title mb-6">Book Your Free First Lesson</h2>
+          <h2 className="section-title mb-6">Ready to Start Private Lessons?</h2>
           <div className="divider-gold mb-8" />
           <p className="text-gold-100/75 font-body mb-8">
-            Your first lesson is completely free — no commitment, no pressure. Just chess.
+            Get in touch and we'll match you with the right teacher, package and schedule.
           </p>
-          <Link to="/contact" className="btn-primary">Book Free First Lesson</Link>
+          <Link to="/contact" className="btn-primary">Get in Touch</Link>
         </div>
       </section>
     </div>

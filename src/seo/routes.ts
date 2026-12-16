@@ -44,7 +44,7 @@ export const routes: RouteMeta[] = [
     path: '/',
     title: 'E4 Chess Academy | Premium Chess Lessons and Courses in Malta',
     description:
-      'E4 Chess Academy offers premium chess education in Malta and online: structured courses and private lessons for every level. Book a free first lesson today.',
+      'E4 Chess Academy offers premium chess education in Malta and online: structured courses and private lessons for every level, from first moves to tournaments.',
     ogType: 'website',
     sitemap: true,
     jsonLd: [organizationJsonLd()],
@@ -61,7 +61,7 @@ export const routes: RouteMeta[] = [
     path: '/courses',
     title: `Chess Courses for Beginner, Intermediate and Advanced Players${SUFFIX}`,
     description:
-      'Structured chess courses for beginner, intermediate and advanced players, online or in person. From first moves to tournament play. Book a free first lesson.',
+      'Structured chess courses for beginner, intermediate and advanced players, online or in person. From first moves to tournament play, starting at €250.',
     ogType: 'website',
     sitemap: true,
   },
@@ -70,7 +70,7 @@ export const routes: RouteMeta[] = [
     path: '/coaching',
     title: `Private Online Chess Lessons${SUFFIX}`,
     description:
-      'Private online chess lessons tailored to your level and goals. Start with a 4-lesson package for €120 (save 14%), then single lessons at €35. First lesson free.',
+      'Private online chess lessons tailored to your level and goals. Start with a 4-lesson package for €120 (save 14%), then single lessons at €35 each.',
     ogType: 'website',
     sitemap: true,
   },
@@ -83,10 +83,18 @@ export const routes: RouteMeta[] = [
     sitemap: true,
   },
   {
-    path: '/contact',
-    title: `Contact Us and Book a Free First Lesson${SUFFIX}`,
+    path: '/events',
+    title: `Chess Tournaments and Events${SUFFIX}`,
     description:
-      'Contact E4 Chess Academy by phone, email or the contact form to ask a question, enrol in a course or book a free first chess lesson. We reply within 24 hours.',
+      'Chess tournaments, blitz nights, workshops and summer camps from E4 Chess Academy, in Malta and online. See upcoming events, entry fees and how to enter.',
+    ogType: 'website',
+    sitemap: true,
+  },
+  {
+    path: '/contact',
+    title: `Contact Us${SUFFIX}`,
+    description:
+      'Contact E4 Chess Academy by phone, email or the contact form to ask a question, enrol in a course or book private chess lessons. We reply within 24 hours.',
     ogType: 'website',
     sitemap: true,
   },

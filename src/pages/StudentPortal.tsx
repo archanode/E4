@@ -154,7 +154,7 @@ export default function StudentPortal() {
                   { label: 'Book a Session', to: '/coaching' },
                   { label: 'Browse Courses', to: '/courses' },
                   { label: 'View Schedule', to: '/schedule' },
-                  { label: 'Tournament Entry', to: '/tournaments' },
+                  { label: 'Tournament Entry', to: '/events#tournament-entry' },
                   { label: 'Contact a Coach', to: '/contact' },
                 ].map((a) => (
                   <Link
