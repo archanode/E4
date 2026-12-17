@@ -1,13 +1,22 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/ui/PageHero'
 import PriceTag from '../components/ui/PriceTag'
-import { PRIVATE_LESSON_PRICE, PRIVATE_PACKAGE } from '../data/pricing'
+import { PRIVATE_LESSON_PRICE, PRIVATE_PACKAGE, TRIAL_LESSON } from '../data/pricing'
 import { Diamond } from '../components/ui/Icon'
 import { IconBadge, type IconName } from '../components/ui/Icon'
 
-// The 4-lesson package is the entry point; single lessons are top-ups for
-// students who already bought a course or the package.
+// Trial lesson for newcomers, the 4-lesson package as the main offer, and
+// single lessons as top-ups for students who already bought a course or the package.
 const packages = [
+  {
+    title: TRIAL_LESSON.name,
+    icon: 'target' as IconName,
+    price: TRIAL_LESSON.price,
+    per: `${TRIAL_LESSON.minutes} min`,
+    desc: 'A short first lesson to meet your teacher, check your level and find the right program for you.',
+    features: [`${TRIAL_LESSON.minutes}-minute session`, 'Meet your teacher', 'Quick assessment of your level', 'Advice on the right course or package'],
+    cta: 'Book a Trial',
+  },
   {
     title: '4-Lesson Package',
     icon: 'queen' as IconName,
@@ -35,7 +44,7 @@ export default function Coaching() {
   return (
     <div>
       <PageHero label="One-on-One" title="Private Lessons">
-        Individual lessons with titled players — tailored exactly to your level, goals, and schedule.
+        Individual lessons — tailored exactly to your level, goals, and schedule.
       </PageHero>
 
       {/* How it works */}
@@ -64,13 +73,14 @@ export default function Coaching() {
 
       {/* Packages */}
       <section className="py-20 px-6 bg-dark-800">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="section-label mb-4">Choose Your Path</p>
             <h2 className="section-title mb-4">Lesson Packages</h2>
             <div className="divider-gold" />
           </div>
-          <div className="grid md:grid-cols-2 gap-8 items-start">
+          {/* Equal-height boxes: grid items stretch, and each card pushes its button to the bottom. */}
+          <div className="grid gap-8 max-w-md mx-auto lg:max-w-none lg:grid-cols-3 auto-rows-fr items-stretch">
             {packages.map((p) => (
               <div
                 key={p.title}
@@ -117,11 +127,7 @@ export default function Coaching() {
           </div>
           <div className="card-luxury p-10">
             <div className="flex justify-center mb-6"><IconBadge name="laptop" size="lg" /></div>
-            <h3 className="font-serif text-2xl font-bold text-gold-100 mb-4">Online via Video</h3>
-            <p className="text-gold-100/75 font-body leading-relaxed">
-              All private lessons are conducted online via Zoom or Google Meet, using Lichess or Chess.com for the board.
-              Train from anywhere in the world — all you need is a device and an internet connection.
-            </p>
+            <h3 className="font-serif text-2xl font-bold text-gold-100">Online / Offline</h3>
           </div>
         </div>
       </section>

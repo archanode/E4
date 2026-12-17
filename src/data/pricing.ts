@@ -22,3 +22,10 @@ export const PRIVATE_PACKAGE = {
   // What the same lessons cost one by one; the difference is the package discount.
   fullPrice: 4 * PRIVATE_LESSON_PRICE,
 }
+
+/** A short paid first lesson for anyone, to meet the teacher and check their level. */
+export const TRIAL_LESSON = {
+  name: 'Trial Lesson',
+  minutes: 30,
+  price: 20,
+}

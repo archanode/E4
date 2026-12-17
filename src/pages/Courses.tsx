@@ -16,7 +16,7 @@ export default function Courses() {
   return (
     <div>
       <PageHero label="Learn Chess" title="Our Programs">
-        Structured curricula designed by Grandmasters for every level — from first moves to tournament glory.
+        Structured curricula for every level — from first moves to tournament glory.
       </PageHero>
 
       {/* Filters */}

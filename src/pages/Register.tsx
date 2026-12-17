@@ -8,17 +8,35 @@ import { HONEYPOT_FIELD, submitNetlifyForm, type FormStatus } from '../lib/netli
 import { Icon, IconBadge } from '../components/ui/Icon'
 import PriceTag from '../components/ui/PriceTag'
 import { courses } from '../data/courses'
-import { PRIVATE_LESSON_PRICE, PRIVATE_PACKAGE, formatEuro } from '../data/pricing'
+import { PRIVATE_LESSON_PRICE, PRIVATE_PACKAGE, TRIAL_LESSON } from '../data/pricing'
 
-// What a new student can enrol in: the group courses or the private 4-lesson package.
-// Single private lessons are not offered here; they need an existing enrolment.
-const ENROLMENT_PLANS = [
-  ...courses.map((c) => ({ name: c.title, detail: `${c.lessons} · ${c.duration}`, price: c.price, fullPrice: c.fullPrice })),
+interface EnrolmentPlan {
+  /** Sent to Netlify as the "plan" field, so it must be unique. */
+  name: string
+  detail: string
+  price: number
+  fullPrice?: number
+}
+
+// What a student can sign up for, grouped by category. Private lessons match the
+// cards on /coaching.
+const ENROLMENT_CATEGORIES: { label: string; plans: EnrolmentPlan[] }[] = [
   {
-    name: PRIVATE_PACKAGE.name,
-    detail: `${PRIVATE_PACKAGE.lessons} private lessons`,
-    price: PRIVATE_PACKAGE.price,
-    fullPrice: PRIVATE_PACKAGE.fullPrice,
+    label: 'Group Courses',
+    plans: courses.map((c) => ({ name: c.title, detail: `${c.lessons} · ${c.duration}`, price: c.price, fullPrice: c.fullPrice })),
+  },
+  {
+    label: 'Private Lessons',
+    plans: [
+      { name: TRIAL_LESSON.name, detail: `${TRIAL_LESSON.minutes}-minute first lesson`, price: TRIAL_LESSON.price },
+      { name: 'Single Private Lesson', detail: '60 minutes · for enrolled students', price: PRIVATE_LESSON_PRICE },
+      {
+        name: PRIVATE_PACKAGE.name,
+        detail: `${PRIVATE_PACKAGE.lessons} × 60-minute private lessons`,
+        price: PRIVATE_PACKAGE.price,
+        fullPrice: PRIVATE_PACKAGE.fullPrice,
+      },
+    ],
   },
 ]
 
@@ -167,8 +185,10 @@ export default function Register() {
             <form onSubmit={handleComplete} className="space-y-5">
               <NetlifyFormFields formName={FORM_NAME} />
               <h2 className="font-serif text-xl font-bold text-gold-100 mb-6">Choose Your Plan</h2>
-              <div className="space-y-3">
-                {ENROLMENT_PLANS.map((p) => (
+              {ENROLMENT_CATEGORIES.map((cat) => (
+              <fieldset key={cat.label} className="space-y-3">
+                <legend className="field-label mb-3">{cat.label}</legend>
+                {cat.plans.map((p) => (
                   <button
                     key={p.name}
                     type="button"
@@ -183,10 +203,8 @@ export default function Register() {
                     <PriceTag price={p.price} fullPrice={p.fullPrice} size="sm" />
                   </button>
                 ))}
-              </div>
-              <p className="text-xs text-gold-100/72 font-body">
-                Single private lessons ({formatEuro(PRIVATE_LESSON_PRICE)} each) can be booked once you have joined a course or the 4-lesson package.
-              </p>
+              </fieldset>
+              ))}
               <label className="flex items-start gap-3 cursor-pointer mt-4">
                 <input type="checkbox" checked={form.agreeTerms} onChange={(e) => setForm({ ...form, agreeTerms: e.target.checked })}
                   className="mt-1 w-4 h-4 accent-[#dfc080]" />

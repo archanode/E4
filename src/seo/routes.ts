@@ -68,9 +68,9 @@ export const routes: RouteMeta[] = [
   ...courses.map(courseRoute),
   {
     path: '/coaching',
-    title: `Private Online Chess Lessons${SUFFIX}`,
+    title: `Private Chess Lessons${SUFFIX}`,
     description:
-      'Private online chess lessons tailored to your level and goals. Start with a 4-lesson package for €120 (save 14%), then single lessons at €35 each.',
+      'Private chess lessons online or in person, tailored to your level and goals. 30-minute trial €20, single lessons €35, or 4 lessons for €120 (save 14%).',
     ogType: 'website',
     sitemap: true,
   },

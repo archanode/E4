@@ -13,9 +13,7 @@ const values = [
 export default function About() {
   return (
     <div>
-      <PageHero label="Our Story" title="About E4 Chess Academy" nextBg="#003c44">
-        Born from a passion for chess and a vision to make world-class coaching accessible, E4 Chess Academy has become Malta's premier destination for serious chess education.
-      </PageHero>
+      <PageHero label="Our Story" title="About E4 Chess Academy" nextBg="#003c44" />
 
       {/* Story */}
       <section className="py-20 px-6 bg-dark-800">
