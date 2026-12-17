@@ -25,12 +25,12 @@ export function organizationJsonLd(): object {
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE_DISPLAY,
     address: { '@type': 'PostalAddress', addressCountry: 'MT' },
-    // From the About page: "Founder & Head Teacher", "FIDE Instructor, National Chess Arbiter".
+    // From the About page: "Founder & Lead Instructor", "FIDE Lead School Instructor · National Arbiter".
     founder: {
       '@type': 'Person',
       name: 'Elena Ghitza',
-      jobTitle: 'Founder & Head Teacher',
-      description: 'FIDE Instructor and National Chess Arbiter',
+      jobTitle: 'Founder & Lead Instructor',
+      description: 'FIDE Lead School Instructor and National Chess Arbiter',
     },
     sameAs: SOCIAL_LINKS.map((s) => s.href),
   }

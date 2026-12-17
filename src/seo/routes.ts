@@ -53,7 +53,7 @@ export const routes: RouteMeta[] = [
     path: '/about',
     title: `About Us and Founder Elena Ghitza${SUFFIX}`,
     description:
-      'Meet Elena Ghitza, FIDE Instructor, National Chess Arbiter and founder of E4 Chess Academy, who represented Malta at the Chess Olympiad in Budapest.',
+      'Meet Elena Ghitza, FIDE Lead School Instructor, National Arbiter and founder of E4 Chess Academy, who represented Malta at two Chess Olympiads.',
     ogType: 'website',
     sitemap: true,
   },

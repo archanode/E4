@@ -86,25 +86,33 @@ export default function About() {
             </div>
             {/* Bio */}
             <div>
-              <p className="section-label mb-3">FIDE Instructor · National Chess Arbiter</p>
+              <p className="section-label mb-3">FIDE Lead School Instructor · National Arbiter · Educator</p>
               <h3 className="font-serif text-4xl font-bold text-gold-100 mb-2">Elena Ghitza</h3>
-              <p className="text-gold-400 font-body tracking-wide mb-6">Founder & Head Teacher · e4chess Academy</p>
+              <p className="text-gold-400 font-body tracking-wide mb-6">Founder &amp; Lead Instructor · E4 Chess Academy</p>
               <div className="divider-gold mb-8" style={{ margin: '0 0 2rem 0' }} />
               <div className="space-y-4 text-gold-100/78 font-body leading-relaxed mb-8">
                 <p>
-                  Elena Ghitza is a FIDE Instructor, National Chess Arbiter, and the Founder & Head Teacher of e4chess Academy.
+                  Elena Ghitza is a FIDE Lead School Instructor and National Chess Arbiter with extensive national and
+                  international competitive experience. She has proudly represented Malta at two Chess Olympiads —
+                  Budapest 2024 and Samarkand 2026.
                 </p>
                 <p>
-                  With extensive competitive experience at both national and international level, she has proudly represented Malta at the Chess Olympiad in Budapest.
+                  Combining her background in psychology with her expertise in chess education, Elena brings a
+                  structured, personalised and thoughtful approach to teaching.
                 </p>
                 <p>
-                  Her approach to chess education is refined, structured, and deeply human. Drawing on her understanding of both the game and psychology, Elena focuses on developing clarity of thought, strategic vision, and confidence at the board.
+                  She believes that chess is far more than a game — it is a universal language that connects people
+                  across cultures, generations and borders. Rooted in centuries of history and intellectual tradition,
+                  chess creates meaningful human connections and opportunities for learning, personal growth and
+                  cultural exchange that extend far beyond the 64 squares of the chessboard.
                 </p>
                 <p>
-                  She believes that true progress begins with genuine enjoyment of the game. By equipping her students with the right tools and understanding, she creates an environment where growth feels natural — and results follow with consistency.
+                  Her educational philosophy focuses on developing strategic thinking, independent decision-making,
+                  confidence and emotional resilience.
                 </p>
                 <p>
-                  At e4chess Academy, her work is dedicated to shaping not only stronger players, but more thoughtful and resilient minds.
+                  At E4 Chess Academy, her mission is to develop not only stronger chess players, but also more
+                  thoughtful, curious and independent minds.
                 </p>
               </div>
             </div>
