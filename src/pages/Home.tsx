@@ -107,7 +107,7 @@ export default function Home() {
             <h2 className="section-title mb-4">Our Programs</h2>
             <div className="divider-gold mb-6" />
             <p className="text-gold-100/72 font-body max-w-2xl mx-auto">
-              Structured curricula designed by Grandmasters — from complete beginner to tournament competitor.
+              Structured curricula — from complete beginner to tournament competitor.
             </p>
           </div>
 
@@ -160,7 +160,7 @@ export default function Home() {
               { icon: 'book' as IconName, title: 'Structured Curriculum', desc: 'Every program follows a proven, GM-designed curriculum that builds skills systematically.' },
               { icon: 'trophy' as IconName, title: 'Tournament Pathway', desc: 'We prepare students for competitive play — from local club tournaments to FIDE-rated events.' },
               { icon: 'target' as IconName, title: 'Personalised Coaching', desc: 'Individual sessions tailored to your specific strengths, weaknesses, and goals.' },
-              { icon: 'laptop' as IconName, title: 'Online Lessons', desc: 'All lessons are conducted online via video — train from anywhere in the world, on your schedule.' },
+              { icon: 'laptop' as IconName, title: 'Online / Offline Lessons', desc: 'Learn online from anywhere in the world or in person — whichever suits your schedule.' },
               { icon: 'chart' as IconName, title: 'Progress Tracking', desc: 'Monitor your improvement with detailed game analysis, performance reports, and milestone tracking.' },
             ].map((f) => (
               <div key={f.title} className="card-luxury p-7 flex gap-5">

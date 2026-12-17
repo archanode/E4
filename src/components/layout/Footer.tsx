@@ -41,7 +41,7 @@ export default function Footer() {
             {[
               { label: 'All Courses', to: '/courses' },
               { label: 'Private Lessons', to: '/coaching' },
-              { label: 'Online Lessons', to: '/courses' },
+              { label: 'Online / Offline Lessons', to: '/courses' },
               { label: 'Schedule', to: '/schedule' },
             ].map((l) => (
               <li key={l.label}>
