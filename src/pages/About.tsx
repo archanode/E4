@@ -5,7 +5,7 @@ import { Icon, IconBadge, type IconName } from '../components/ui/Icon'
 
 const values = [
   { icon: 'queen' as IconName, title: 'Excellence', desc: 'We hold ourselves to the highest standard in everything — coaching quality, student care, and results.' },
-  { icon: 'pawn' as IconName, title: 'Integrity', desc: 'Chess teaches honesty. We bring that same integrity to every interaction with our students and families.' },
+  { icon: 'pawn' as IconName, title: 'Integrity', desc: 'We value fairness, respect and personal responsibility, both on and beyond the chessboard.' },
   { icon: 'mortarboard' as IconName, title: 'Education', desc: 'We are educators first. Chess is our medium for teaching focus, discipline, and strategic thinking.' },
   { icon: 'community' as IconName, title: 'Community', desc: 'We foster a warm, welcoming community where players of all levels belong and thrive together.' },
 ]
