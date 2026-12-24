@@ -36,9 +36,9 @@ export default function Courses(): React.JSX.Element {
               <p className="font-body text-[15px] leading-relaxed text-gold-100/80 mb-8">{c.desc}</p>
               <div className="mt-auto border-t border-gold-400/15 pt-6">
                 <CourseFacts course={c} />
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                  <PriceTag price={c.price} fullPrice={c.fullPrice} size="sm" />
-                  <Link to="/register" className="btn-primary relative z-10 !text-sm !py-2.5 !px-6">Enroll Now</Link>
+                <div className="mt-8 flex items-start justify-between gap-3">
+                  <PriceTag price={c.price} fullPrice={c.fullPrice} size="sm" stacked />
+                  <Link to="/register" className="btn-primary relative z-10 shrink-0 !text-sm !py-2.5 !px-5">Enroll Now</Link>
                 </div>
               </div>
             </article>
