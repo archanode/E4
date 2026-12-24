@@ -36,8 +36,8 @@ export default function Privacy(): React.JSX.Element {
             </LegalItem>
             <LegalItem>
               <strong className="text-gold-100">Student portal account:</strong> your name, email, password (stored
-              only in encrypted form) and the courses you are enrolled in. If you choose to sign in with Google, we
-              receive your name, email and profile picture from Google. We use them to give you access to your courses.
+              only in encrypted form) and the courses you are enrolled in. We use them to give you access to your
+              courses.
             </LegalItem>
             <LegalItem>
               <strong className="text-gold-100">Newsletter form:</strong> your email address. We use it only to
@@ -71,8 +71,7 @@ export default function Privacy(): React.JSX.Element {
               form submissions (contact, enrolment and newsletter) and student portal accounts in our Netlify account.
             </LegalItem>
             <LegalItem>
-              <strong className="text-gold-100">Google</strong> provides Google Analytics, only after you accept, and
-              Google sign-in, only if you use it.
+              <strong className="text-gold-100">Google</strong> provides Google Analytics, only after you accept.
               Our web fonts are served from our own website, so loading them sends nothing to Google.
             </LegalItem>
           </LegalList>

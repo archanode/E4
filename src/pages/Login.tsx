@@ -23,7 +23,7 @@ export default function Login(): React.JSX.Element {
   const [view, setView] = useState<View>({ name: 'signIn', error: '' })
   const openPortal = (): void => void navigate('/portal', { replace: true })
 
-  // Finish an invite, reset or Google link, or skip the form when already signed in.
+  // Finish an invite or reset link, or skip the form when already signed in.
   useEffect(() => {
     let active = true
     const start = async (): Promise<void> => {
