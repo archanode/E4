@@ -7,15 +7,28 @@
 import { getUser } from '@netlify/identity'
 import { courses } from '../../src/data/courses'
 import { getModules } from '../../src/data/curriculum'
-import type { PortalCourse, PortalData } from '../../src/data/portal'
+import type { LessonDetails, PortalCourse, PortalData } from '../../src/data/portal'
 import { beginnerLessons } from '../curriculum/beginner'
 import { intermediateLessons } from '../curriculum/intermediate'
 import { advancedLessons } from '../curriculum/advanced'
+import { beginnerDetails } from '../curriculum/details/beginner'
+import { intermediateDetails1 } from '../curriculum/details/intermediate1'
+import { intermediateDetails2 } from '../curriculum/details/intermediate2'
+import { advancedDetails1 } from '../curriculum/details/advanced1'
+import { advancedDetails2 } from '../curriculum/details/advanced2'
+import { advancedDetails3 } from '../curriculum/details/advanced3'
+import { lessonSchedule } from '../curriculum/schedule'
 
 const lessonDescriptions: Record<string, string[]> = {
   'chess-foundations': beginnerLessons,
   'intermediate-tactics': intermediateLessons,
   'advanced-strategy': advancedLessons,
+}
+
+const lessonDetails: Record<string, Record<string, LessonDetails>> = {
+  'chess-foundations': beginnerDetails,
+  'intermediate-tactics': { ...intermediateDetails1, ...intermediateDetails2 },
+  'advanced-strategy': { ...advancedDetails1, ...advancedDetails2, ...advancedDetails3 },
 }
 
 // Personal data: must never be stored by the browser or Netlify's CDN.
@@ -30,6 +43,8 @@ function toPortalCourse(courseId: string): PortalCourse {
       lessons: module.lessons.map((lesson) => ({
         ...lesson,
         description: descriptions[lesson.number - 1] ?? '',
+        details: lessonDetails[courseId]?.[lesson.title] ?? null,
+        schedule: lessonSchedule[courseId]?.[lesson.number] ?? {},
       })),
     })),
   }
