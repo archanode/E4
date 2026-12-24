@@ -1,7 +1,7 @@
 // Contact details shown in the footer. JSON-LD reads the same values so the
 // structured data always matches what visitors see.
 
-export const CONTACT_EMAIL = 'info@e4chessacademy.com'
+export const CONTACT_EMAIL = 'support@e4chess.academy'
 export const CONTACT_PHONE_DISPLAY = '+356 99672410'
 export const CONTACT_PHONE_TEL = '+35699672410'
 
