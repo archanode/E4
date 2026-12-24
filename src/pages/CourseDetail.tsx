@@ -5,6 +5,7 @@ import NotFound from './NotFound'
 import CourseFacts from '../components/courses/CourseFacts'
 import CourseFilter from '../components/courses/CourseFilter'
 import ModuleCard from '../components/courses/ModuleCard'
+import PriceTag from '../components/ui/PriceTag'
 import { Icon } from '../components/ui/Icon'
 
 /** Course overview: short description on the left, curriculum overview on the right. */
@@ -34,7 +35,10 @@ export default function CourseDetail(): React.JSX.Element {
             <p className="font-serif text-lg text-gold-400 mb-4">{course.tagline}</p>
             <p className="font-body text-[17px] leading-relaxed lg:text-base text-gold-100/80 mb-7">{course.desc}</p>
             <CourseFacts course={course} />
-            <Link to="/register" className="btn-primary mt-7 !px-8">Enroll Now</Link>
+            <div className="mt-7">
+              <PriceTag price={course.price} fullPrice={course.fullPrice} />
+            </div>
+            <Link to="/register" className="btn-primary mt-5 !px-8">Enroll Now</Link>
           </div>
 
           <div className="lg:border-l border-[#8fa89a]/50 lg:pl-7">
