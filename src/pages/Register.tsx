@@ -232,11 +232,10 @@ export default function Register() {
           {step === 4 && (
             <div className="text-center py-8">
               <div className="flex justify-center mb-6"><IconBadge name="check" size="lg" /></div>
-              <h2 className="font-serif text-2xl font-bold text-gold-100 mb-4">Welcome to E4!</h2>
-              <p className="text-gold-100/75 font-body mb-8">
-                Your enrollment is confirmed. Check your email for next steps and your student portal login details.
+              <h2 className="font-serif text-2xl font-bold text-gold-100 mb-4">Thank You!</h2>
+              <p className="text-gold-100/75 font-body">
+                We've received your enrolment. We'll email you a link to set your password once it's confirmed.
               </p>
-              <Link to="/portal" className="btn-primary">Go to Student Portal</Link>
             </div>
           )}
         </div>
