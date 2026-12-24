@@ -1,97 +1,81 @@
 // Single source of truth for the three structured courses.
-// Used by the Courses list, the course detail pages, route metadata and JSON-LD.
+// Used by the Courses list, the course detail pages, the student portal, route
+// metadata and JSON-LD. Module and lesson titles live in curriculum.ts.
 
 export interface Course {
+  /** URL segment, and also the Netlify Identity role that unlocks the course in the portal. */
   id: string
+  /** Shown as "Level 01". */
+  number: string
   level: 'Beginner' | 'Intermediate' | 'Advanced'
   title: string
+  tagline: string
   desc: string
+  /** Line under "Curriculum Overview". */
+  overview: string
   duration: string
   lessons: string
+  lessonLength: string
   /** Package price in whole euros. */
   price: number
-  /** The same lessons at the Beginners per-lesson rate (€250 / 12); shown struck through when higher than price. */
+  /** The same lessons at the Beginner per-lesson rate (€250 / 12); shown struck through when higher than price. */
   fullPrice?: number
-  priceNote: string
   /** Gold outline chess-piece icon shown on the course cards. */
   icon: 'pawn' | 'knight' | 'queen'
   format: string
-  ageGroup: string
-  highlights: string[]
 }
 
 export const courses: Course[] = [
   {
     id: 'chess-foundations',
+    number: '01',
     level: 'Beginner',
-    title: 'Beginners Course',
-    desc: 'Designed for complete beginners or players with very basic knowledge. Students will build a strong foundation in chess, learning the rules, essential patterns, and how to confidently play full games.',
+    title: 'Chess Foundations',
+    tagline: 'Learn to Play',
+    desc: 'Build a solid foundation in chess through a structured introduction to essential principles, tactical thinking and strategic decision-making. Develop the knowledge and confidence to play independently.',
+    overview: 'A structured pathway towards independent chess thinking.',
     duration: '3 months',
     lessons: '12 lessons',
+    lessonLength: '60 minutes',
     price: 250,
-    priceNote: '',
     icon: 'pawn',
-    format: 'Online / Offline',
-    ageGroup: '6+ (kids, teens, adults)',
-    highlights: [
-      'Rules of chess & piece movement',
-      'Check, checkmate, stalemate',
-      'Basic mating patterns (queen, rook, ladder mate)',
-      'Introduction to openings (principles)',
-      'Basic tactics (forks, pins, simple combinations)',
-      'Introduction to planning',
-      'Playing complete games with guidance',
-    ],
+    format: 'Online / In-person',
   },
   {
     id: 'intermediate-tactics',
+    number: '02',
     level: 'Intermediate',
-    title: 'Intermediate Course',
-    desc: 'For players who already know the basics and want to improve their understanding, reduce mistakes, and start thinking strategically.',
+    title: 'Tactical & Strategic Development',
+    tagline: 'Learn to Think',
+    desc: 'Progress beyond the fundamentals and develop a deeper understanding of chess through tactical precision, positional evaluation and strategic planning. Make informed decisions and approach competitive play with confidence.',
+    overview: 'Develop tactical awareness, positional understanding and strategic thinking.',
     duration: '6 months',
     lessons: '24 lessons',
+    lessonLength: '60 minutes',
     price: 460,
     fullPrice: 500,
-    priceNote: '',
     icon: 'knight',
-    format: 'Online / Offline',
-    ageGroup: '8+ (kids with basics & adults)',
-    highlights: [
-      'Opening repertoire (for White & Black)',
-      'Tactical patterns (pins, skewers, sacrifices, combinations)',
-      'Calculation basics — how to think during a game',
-      'Middlegame strategy: piece activity, weak squares, planning',
-      'Pawn structures (isolated, doubled, passed pawns)',
-      'Basic endgames (king + pawn, rook endgames)',
-      'Game analysis & mistake correction',
-    ],
+    format: 'Online / In-person',
   },
   {
     id: 'advanced-strategy',
+    number: '03',
     level: 'Advanced',
-    title: 'Advanced Course',
-    desc: 'Designed for competitive players who want to compete, improve their rating, and develop a deep understanding of chess at a strategic and practical level.',
+    title: 'Advanced Chess Mastery',
+    tagline: 'Learn to Compete',
+    desc: 'Elevate your competitive performance through advanced calculation, strategic mastery, opening preparation and endgame technique. Refine your decision-making, develop mental resilience and build an independent approach to chess improvement.',
+    overview: 'Advanced chess education for ambitious competitive players.',
     duration: '9 months',
     lessons: '36 lessons',
+    lessonLength: '60 minutes',
     price: 675,
     fullPrice: 750,
-    priceNote: '',
     icon: 'queen',
-    format: 'Online / Offline',
-    ageGroup: '10+ (or strong younger players)',
-    highlights: [
-      'Full opening repertoire building',
-      'Deep calculation & candidate moves',
-      'Advanced tactics & combinations',
-      'Middlegame mastery: positional play, imbalances, long-term planning',
-      'Advanced endgames (Lucena, Philidor, minor piece techniques)',
-      'Game analysis including student games',
-      'Tournament preparation & psychology',
-    ],
+    format: 'Online / In-person',
   },
 ]
 
-export function findCourse(id: string | undefined): Course | undefined {
+export function findCourse(id: string | null | undefined): Course | undefined {
   return courses.find((c) => c.id === id)
 }
 

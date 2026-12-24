@@ -36,12 +36,12 @@ export function organizationJsonLd(): object {
   }
 }
 
-/** Maps the free-text format field ("Online / Offline / Hybrid") to schema.org courseMode values. */
+/** Maps the free-text format field ("Online / In-person / Hybrid") to schema.org courseMode values. */
 function courseModes(format: string): string[] {
   const words = format.replace(/\(.*?\)/g, '').toLowerCase()
   const modes: string[] = []
   if (words.includes('online')) modes.push('Online')
-  if (words.includes('offline')) modes.push('Onsite')
+  if (words.includes('offline') || words.includes('in-person')) modes.push('Onsite')
   if (words.includes('hybrid')) modes.push('Blended')
   return modes
 }

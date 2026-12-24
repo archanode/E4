@@ -14,14 +14,14 @@ const courses = [
   },
   {
     level: 'Intermediate',
-    title: 'Tactical Mastery',
+    title: 'Tactical & Strategic Development',
     desc: 'Sharpen your tactics with patterns, combinations, and positional understanding.',
     courseId: 'intermediate-tactics',
     icon: 'knight' as IconName,
   },
   {
     level: 'Advanced',
-    title: 'Strategic Excellence',
+    title: 'Advanced Chess Mastery',
     desc: 'Deep dive into advanced strategy, endgames, and opening theory at a high level.',
     courseId: 'advanced-strategy',
     icon: 'queen' as IconName,
@@ -130,7 +130,7 @@ export default function Home() {
                     <PriceTag price={course.price} fullPrice={course.fullPrice} size="sm" />
                   </div>
                 )}
-                <Link to="/courses" className="btn-primary text-xs py-2.5 text-center">
+                <Link to={`/courses/${c.courseId}`} className="btn-primary text-xs py-2.5 text-center">
                   Learn More
                 </Link>
               </div>

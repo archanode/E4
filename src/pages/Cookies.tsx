@@ -15,7 +15,7 @@ const cookies = [
 
 export default function Cookies(): React.JSX.Element {
   return (
-    <LegalPage label="Your Choices" title="Cookie Policy" updated="28 October 2026">
+    <LegalPage label="Your Choices" title="Cookie Policy" updated="24 December 2026">
       <LegalSection heading="What cookies are">
         <p>
           Cookies are small text files a website stores in your browser. We keep their use to a minimum: the site
@@ -57,6 +57,10 @@ export default function Cookies(): React.JSX.Element {
         <p>
           We remember your cookie choice in your browser&apos;s local storage (key <code>e4-cookie-consent</code>) so
           we do not ask again on every page. This is needed to respect your choice and does not track you.
+        </p>
+        <p>
+          If you sign in to the student portal, two cookies (<code>nf_jwt</code> and <code>nf_refresh</code>) and a
+          local storage entry (<code>gotrue.user</code>) keep you signed in. They are removed when you sign out.
         </p>
       </LegalSection>
 

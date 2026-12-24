@@ -1,12 +1,14 @@
 import { useParams, Link } from 'react-router-dom'
 import { findCourse } from '../data/courses'
+import { getModules } from '../data/curriculum'
 import NotFound from './NotFound'
-import PriceTag from '../components/ui/PriceTag'
-import PageHero from '../components/ui/PageHero'
-import { Diamond } from '../components/ui/Icon'
-import { IconBadge } from '../components/ui/Icon'
+import CourseFacts from '../components/courses/CourseFacts'
+import CourseFilter from '../components/courses/CourseFilter'
+import ModuleCard from '../components/courses/ModuleCard'
+import { Icon } from '../components/ui/Icon'
 
-export default function CourseDetail() {
+/** Course overview: short description on the left, curriculum overview on the right. */
+export default function CourseDetail(): React.JSX.Element {
   const { id } = useParams()
   const course = findCourse(id)
 
@@ -14,66 +16,40 @@ export default function CourseDetail() {
   // so Netlify also answers with status 404).
   if (!course) return <NotFound />
 
-  const facts = [
-    { label: 'Duration', value: course.duration },
-    { label: 'Lessons', value: course.lessons },
-    { label: 'Price', value: <PriceTag price={course.price} fullPrice={course.fullPrice} size="sm" align="center" /> },
-    { label: 'Format', value: course.format },
-    { label: 'Age Group', value: course.ageGroup },
-  ]
+  const modules = getModules(course.id)
 
   return (
-    <div>
-      <PageHero top={<IconBadge name={course.icon} size="lg" />} label={course.level} title={course.title}>
-        {course.desc}
-      </PageHero>
+    <div className="min-h-screen pt-20 pb-12 bg-[linear-gradient(90deg,#042d32_0%,#0a383d_40%,#10494e_100%)]">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="border-t border-[#8fa89a]/50 pt-2 pb-2">
+          <CourseFilter />
+        </div>
 
-      {/* Key facts */}
-      <section className="py-16 px-6">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-          {facts.map((f) => (
-            <div key={f.label} className="card-luxury p-6 text-center">
-              <span className="text-xs text-gold-400 uppercase tracking-widest font-body block mb-2">{f.label}</span>
-              <div className="text-sm text-gold-100/70 font-body">{f.value}</div>
+        <div className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,8fr)]">
+          <div className="lg:pr-7 pt-4 pb-10 lg:pb-0">
+            <p className="font-body text-[13px] font-bold uppercase tracking-wide text-gold-400 mb-2">
+              Level {course.number} <span aria-hidden="true" className="mx-1">·</span> {course.level}
+            </p>
+            <h1 className="font-serif text-4xl lg:text-[clamp(1.75rem,2.6vw,2.25rem)] font-normal leading-tight text-gold-100 mb-2">{course.title}</h1>
+            <p className="font-serif text-lg text-gold-400 mb-4">{course.tagline}</p>
+            <p className="font-body text-[17px] leading-relaxed lg:text-base text-gold-100/80 mb-7">{course.desc}</p>
+            <CourseFacts course={course} />
+            <Link to="/register" className="btn-primary mt-7 !px-8">Enroll Now</Link>
+          </div>
+
+          <div className="lg:border-l border-[#8fa89a]/50 lg:pl-7">
+            <h2 className="font-serif text-3xl font-normal leading-tight text-gold-100 mb-1">Curriculum Overview</h2>
+            <p className="font-body text-[15px] text-gold-100/80 mb-3">{course.overview}</p>
+            <div className="space-y-2">
+              {modules.map((m) => <ModuleCard key={m.numeral} module={m} compact={modules.length > 4} />)}
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Highlights */}
-      <section className="py-16 px-6 bg-dark-800">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-10">
-            <p className="section-label mb-4">Curriculum</p>
-            <h2 className="section-title mb-4">What You Will Learn</h2>
-            <div className="divider-gold" />
-          </div>
-          <ul className="card-luxury p-8 space-y-3">
-            {course.highlights.map((h) => (
-              <li key={h} className="flex items-start gap-3 text-sm text-gold-100/80 font-body">
-                <Diamond />
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 px-6 text-center">
-        <div className="max-w-2xl mx-auto">
-          <p className="section-label mb-4">Not Sure Where to Start?</p>
-          <h2 className="section-title mb-6">Let Us Help You Choose</h2>
-          <div className="divider-gold mb-8" />
-          <p className="text-gold-100/75 font-body mb-8 leading-relaxed">
-            Tell us about your level and goals, and we'll find the right program for you.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="btn-primary">Contact Us</Link>
-            <Link to="/courses" className="btn-outline">Back to Courses</Link>
+            <p className="mt-3 pt-3 border-t border-[#8fa89a]/40 flex items-center gap-2 font-body text-[13px] text-gold-400">
+              <Icon name="lock" className="w-4 h-4 shrink-0" />
+              Full curriculum and learning materials available to enrolled students.
+            </p>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   )
 }

@@ -64,6 +64,7 @@ const paths: Record<string, ReactNode> = {
       <path d="M12 7.25V12l3 2" />
     </>
   ),
+  lock: <path d="M5.25 10.75h13.5v9.5H5.25zM8.25 10.75V7.5a3.75 3.75 0 0 1 7.5 0v3.25" />,
   check: <path d="M5.25 12.5l4.25 4.25 9.25-9.5" />,
   arrowRight: <path d="M4.75 12h14.5M13.25 6l6 6-6 6" />,
   arrowLeft: <path d="M19.25 12H4.75M10.75 6l-6 6 6 6" />,

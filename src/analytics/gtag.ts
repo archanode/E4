@@ -98,7 +98,8 @@ export function initAnalytics(): void {
 export function trackPageView(): void {
   if (!isTracking()) return
   window.gtag('event', 'page_view', {
-    page_location: window.location.href,
+    // No URL hash: sign-in links carry one-time tokens there.
+    page_location: window.location.origin + window.location.pathname + window.location.search,
     page_title: document.title,
   })
 }

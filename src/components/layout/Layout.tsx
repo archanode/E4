@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import AuthRedirect from '../auth/AuthRedirect'
 import RouteHead from '../../seo/RouteHead'
 import PageViewTracker from '../../analytics/PageViewTracker'
 import CookieBanner from '../../analytics/CookieBanner'
@@ -15,6 +16,7 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-dark-900 flex flex-col">
+      <AuthRedirect />
       <RouteHead />
       <PageViewTracker />
       <Navbar />

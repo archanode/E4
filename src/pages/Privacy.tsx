@@ -14,7 +14,7 @@ const mail = (
 
 export default function Privacy(): React.JSX.Element {
   return (
-    <LegalPage label="Your Data" title="Privacy Policy" updated="28 October 2026">
+    <LegalPage label="Your Data" title="Privacy Policy" updated="24 December 2026">
       <LegalSection heading="Who we are">
         {/* TODO(owner): add the legal name and postal address of the business, if different. */}
         <p>
@@ -33,6 +33,11 @@ export default function Privacy(): React.JSX.Element {
               <strong className="text-gold-100">Enrolment form:</strong> your first and last name, email, phone
               number (optional), chess level, goals, chosen plan and your confirmation that you have read this
               policy. We use them to set up your lessons.
+            </LegalItem>
+            <LegalItem>
+              <strong className="text-gold-100">Student portal account:</strong> your name, email, password (stored
+              only in encrypted form) and the courses you are enrolled in. If you choose to sign in with Google, we
+              receive your name, email and profile picture from Google. We use them to give you access to your courses.
             </LegalItem>
             <LegalItem>
               <strong className="text-gold-100">Newsletter form:</strong> your email address. We use it only to
@@ -63,10 +68,11 @@ export default function Privacy(): React.JSX.Element {
         <LegalList>
             <LegalItem>
               <strong className="text-gold-100">Netlify, Inc.</strong> (United States) hosts the website and stores
-              form submissions (contact, enrolment and newsletter) in our Netlify account.
+              form submissions (contact, enrolment and newsletter) and student portal accounts in our Netlify account.
             </LegalItem>
             <LegalItem>
-              <strong className="text-gold-100">Google</strong> provides Google Analytics, only after you accept.
+              <strong className="text-gold-100">Google</strong> provides Google Analytics, only after you accept, and
+              Google sign-in, only if you use it.
               Our web fonts are served from our own website, so loading them sends nothing to Google.
             </LegalItem>
           </LegalList>
