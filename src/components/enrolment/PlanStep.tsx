@@ -18,6 +18,11 @@ interface PlanStepProps {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void
 }
 
+/** Opens in a new tab, so the student does not lose the filled form. */
+function PolicyLink({ to, children }: { to: string; children: string }): React.JSX.Element {
+  return <Link to={to} target="_blank" className="text-gold-400 hover:underline">{children}</Link>
+}
+
 /** Last step of the enrolment form: pick a plan, then send or pay. */
 export default function PlanStep(props: PlanStepProps): React.JSX.Element {
   const { formName, planId, agreeTerms, status, onPlanChange, onAgreeChange, onBack, onSubmit } = props
@@ -50,8 +55,10 @@ export default function PlanStep(props: PlanStepProps): React.JSX.Element {
         <input type="checkbox" checked={agreeTerms} onChange={(e) => onAgreeChange(e.target.checked)}
           className="mt-1 w-4 h-4 accent-[#dfc080]" />
         <span className="text-xs text-gold-100/72 font-body">
-          {/* TODO(owner): add "Terms of Service" here once terms exist. Needed before live payments. */}
-          I have read the <Link to="/privacy" className="text-gold-400 hover:underline">Privacy Policy</Link>
+          {PAYMENTS_ENABLED && (
+            <>I agree to the <PolicyLink to="/terms">Terms of Service</PolicyLink> and <PolicyLink to="/refunds">Refund Policy</PolicyLink>. </>
+          )}
+          I have read the <PolicyLink to="/privacy">Privacy Policy</PolicyLink>
         </span>
       </label>
       {/* Stacked on phones: the submit label is too wide to sit beside "Back" at 360px. */}

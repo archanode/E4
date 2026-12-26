@@ -26,7 +26,9 @@ If the email cannot be sent, the webhook returns an error and Stripe retries; ch
 Webhook events: `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 
 ## Before going live
-- Terms of service and refund policy pages, linked from the enrolment form.
+- Terms (`src/pages/Terms.tsx`) and refund policy (`src/pages/Refunds.tsx`): drafted, shown only when payments are on. Fill in every `OwnerBlank`, then a lawyer's review. A production build fails while blanks remain.
+- Online withdrawal function: required in Malta since 19 June 2026 (Consumer Rights (Amendment) Regulations 2026, LN 145). A clearly labelled form, available for the 14 days, with a confirmation step and an automatic email receipt showing date and time. Not built yet.
+- Add the terms and the withdrawal information to the purchase email.
 - VAT decision from the accountant (Stripe Tax is not used by the code).
 - Live key and live webhook in the production context, then `VITE_PAYMENTS = "on"` there.
 - One real purchase and refund.

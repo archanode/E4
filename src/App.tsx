@@ -14,6 +14,9 @@ import StudentPortal from './pages/StudentPortal'
 import NotFound from './pages/NotFound'
 import Privacy from './pages/Privacy'
 import Cookies from './pages/Cookies'
+import Terms from './pages/Terms'
+import Refunds from './pages/Refunds'
+import { PAYMENTS_ENABLED } from './lib/checkout'
 
 // Route tree only. The router is supplied by main.tsx (BrowserRouter)
 // or entry-server.tsx (StaticRouter) so the same tree renders in both.
@@ -34,6 +37,8 @@ function App(): React.JSX.Element {
         <Route path="portal" element={<StudentPortal />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="cookies" element={<Cookies />} />
+        {PAYMENTS_ENABLED && <Route path="terms" element={<Terms />} />}
+        {PAYMENTS_ENABLED && <Route path="refunds" element={<Refunds />} />}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
