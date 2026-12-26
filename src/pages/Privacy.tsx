@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { LegalItem, LegalList, LegalPage, LegalSection } from '../components/legal/LegalPage'
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '../data/contact'
+import { PAYMENTS_ENABLED } from '../lib/checkout'
 
 // DRAFT - owner to review before merge. Written from what the site actually
 // does (Netlify hosting, Netlify Forms, self-hosted fonts, consent-gated Google
@@ -70,6 +71,18 @@ export default function Privacy(): React.JSX.Element {
               <strong className="text-gold-100">Netlify, Inc.</strong> (United States) hosts the website and stores
               form submissions (contact, enrolment and newsletter) and student portal accounts in our Netlify account.
             </LegalItem>
+            {PAYMENTS_ENABLED && (
+              <LegalItem>
+                <strong className="text-gold-100">Stripe</strong> takes payments on its own page. It receives your
+                name, email, chosen plan and payment details. We never see or store your full card number.
+              </LegalItem>
+            )}
+            {PAYMENTS_ENABLED && (
+              <LegalItem>
+                <strong className="text-gold-100">Resend</strong> delivers the purchase confirmation email. It
+                receives your name, email and what you bought.
+              </LegalItem>
+            )}
             <LegalItem>
               <strong className="text-gold-100">Google</strong> provides Google Analytics, only after you accept.
               Our web fonts are served from our own website, so loading them sends nothing to Google.

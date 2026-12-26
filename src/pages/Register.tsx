@@ -1,67 +1,56 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useSyncExternalStore } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import logo from '../assets/brand/e4-logo.webp'
+import EnrolmentResult, { type EnrolmentOutcome } from '../components/enrolment/EnrolmentResult'
+import PlanStep from '../components/enrolment/PlanStep'
 import NetlifyFormFields from '../components/forms/NetlifyFormFields'
-import { CONTACT_EMAIL } from '../data/contact'
 import { trackEvent } from '../analytics/gtag'
+import { PAYMENTS_ENABLED, startPayment } from '../lib/checkout'
 import { HONEYPOT_FIELD, submitNetlifyForm, type FormStatus } from '../lib/netlifyForms'
-import { Icon, IconBadge } from '../components/ui/Icon'
-import PriceTag from '../components/ui/PriceTag'
-import { courses } from '../data/courses'
-import { PRIVATE_LESSON_PRICE, PRIVATE_PACKAGE, TRIAL_LESSON } from '../data/pricing'
-
-interface EnrolmentPlan {
-  /** Sent to Netlify as the "plan" field, so it must be unique. */
-  name: string
-  detail: string
-  price: number
-  fullPrice?: number
-}
-
-// What a student can sign up for, grouped by category. Private lessons match the
-// cards on /coaching.
-const ENROLMENT_CATEGORIES: { label: string; plans: EnrolmentPlan[] }[] = [
-  {
-    label: 'Group Courses',
-    plans: courses.map((c) => ({ name: c.title, detail: `${c.lessons} · ${c.duration}`, price: c.price, fullPrice: c.fullPrice })),
-  },
-  {
-    label: 'Private Lessons',
-    plans: [
-      { name: TRIAL_LESSON.name, detail: `${TRIAL_LESSON.minutes}-minute first lesson`, price: TRIAL_LESSON.price },
-      { name: 'Single Private Lesson', detail: '60 minutes · for enrolled students', price: PRIVATE_LESSON_PRICE },
-      {
-        name: PRIVATE_PACKAGE.name,
-        detail: `${PRIVATE_PACKAGE.lessons} × 60-minute private lessons`,
-        price: PRIVATE_PACKAGE.price,
-        fullPrice: PRIVATE_PACKAGE.fullPrice,
-      },
-    ],
-  },
-]
+import { Icon } from '../components/ui/Icon'
+import { findPlan } from '../data/plans'
 
 const FORM_NAME = 'enrolment'
 // Every field sent on the final step. Netlify only stores fields that exist in
 // the prerendered HTML, so the hidden definition below lists all of them.
 const ENROLMENT_FIELDS = ['firstName', 'lastName', 'email', 'phone', 'level', 'goals', 'plan', 'agreeTerms'] as const
 
-export default function Register() {
-  const [step, setStep] = useState(1)
+const subscribeToNothing = (): (() => void) => () => {}
+
+/** Stripe sends students back to /register?payment=success or ?payment=cancelled. */
+function usePaymentReturn(): { outcome: EnrolmentOutcome | null; planId: string | null } {
+  const [params] = useSearchParams()
+  // The prerendered page has no query string, so the first render must ignore it too.
+  const hydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false)
+  const payment = hydrated ? params.get('payment') : null
+  const outcome = payment === 'success' ? 'paid' : payment === 'cancelled' ? 'cancelled' : null
+  return { outcome, planId: params.get('plan') }
+}
+
+export default function Register(): React.JSX.Element {
+  const paymentReturn = usePaymentReturn()
+  const [sentOutcome, setSentOutcome] = useState<EnrolmentOutcome | null>(null)
+  const outcome = sentOutcome ?? paymentReturn.outcome
+  const [formStep, setStep] = useState(1)
+  // Step 4 is the result page: it ticks off all three circles and hides the form.
+  const step = outcome ? 4 : formStep
   const [form, setForm] = useState({
     firstName: '', lastName: '', email: '', phone: '', dob: '',
-    level: '', plan: '', goals: '', agreeTerms: false,
+    level: '', planId: '', goals: '', agreeTerms: false,
   })
 
   const [status, setStatus] = useState<FormStatus>('idle')
 
-  const handleNext = (e: React.FormEvent) => {
+  const handleNext = (e: React.FormEvent): void => {
     e.preventDefault()
     setStep((s) => s + 1)
   }
 
-  // Final step: send everything gathered across the three steps.
-  const handleComplete = async (e: React.FormEvent<HTMLFormElement>) => {
+  // Final step: send everything gathered across the three steps, then open the payment page.
+  const handleComplete = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault()
+    const plan = findPlan(form.planId)
+    if (!plan) return
     setStatus('sending')
     const honeypot = new FormData(e.currentTarget).get(HONEYPOT_FIELD)
     const ok = await submitNetlifyForm(FORM_NAME, {
@@ -71,15 +60,26 @@ export default function Register() {
       phone: form.phone,
       level: form.level,
       goals: form.goals,
-      plan: form.plan,
+      plan: plan.name,
       agreeTerms: form.agreeTerms ? 'yes' : 'no',
       [HONEYPOT_FIELD]: typeof honeypot === 'string' ? honeypot : '',
     })
-    setStatus(ok ? 'success' : 'error')
-    if (ok) {
-      trackEvent('sign_up', { method: 'enrolment_form' })
-      setStep(4)
+    if (!ok) {
+      setStatus('error')
+      return
     }
+    trackEvent('sign_up', { method: 'enrolment_form' })
+    if (!PAYMENTS_ENABLED || !plan.payOnline) {
+      setSentOutcome('received')
+      return
+    }
+    // On success the browser leaves for Stripe, so the button stays on "Sending…".
+    const opened = await startPayment({
+      planId: plan.id,
+      email: form.email,
+      name: `${form.firstName} ${form.lastName}`.trim(),
+    })
+    if (!opened) setSentOutcome('unavailable')
   }
 
   return (
@@ -182,62 +182,19 @@ export default function Register() {
           )}
 
           {step === 3 && (
-            <form onSubmit={handleComplete} className="space-y-5">
-              <NetlifyFormFields formName={FORM_NAME} />
-              <h2 className="font-serif text-xl font-bold text-gold-100 mb-6">Choose Your Plan</h2>
-              {ENROLMENT_CATEGORIES.map((cat) => (
-              <fieldset key={cat.label} className="space-y-3">
-                <legend className="field-label mb-3">{cat.label}</legend>
-                {cat.plans.map((p) => (
-                  <button
-                    key={p.name}
-                    type="button"
-                    onClick={() => setForm({ ...form, plan: p.name })}
-                    aria-pressed={form.plan === p.name}
-                    className={`choice w-full flex flex-wrap justify-between items-center gap-x-4 gap-y-2 py-4 px-5 font-body text-left ${form.plan === p.name ? 'choice-active' : ''}`}
-                  >
-                    <span>
-                      <span className={`block font-serif text-lg font-bold ${form.plan === p.name ? 'text-gold-400' : 'text-gold-100'}`}>{p.name}</span>
-                      <span className="block text-xs text-gold-100/72">{p.detail}</span>
-                    </span>
-                    <PriceTag price={p.price} fullPrice={p.fullPrice} size="sm" />
-                  </button>
-                ))}
-              </fieldset>
-              ))}
-              <label className="flex items-start gap-3 cursor-pointer mt-4">
-                <input type="checkbox" checked={form.agreeTerms} onChange={(e) => setForm({ ...form, agreeTerms: e.target.checked })}
-                  className="mt-1 w-4 h-4 accent-[#dfc080]" />
-                <span className="text-xs text-gold-100/72 font-body">
-                  {/* TODO(owner): restore "Terms of Service" here once terms exist. */}
-                  I have read the <Link to="/privacy" className="text-gold-400 hover:underline">Privacy Policy</Link>
-                </span>
-              </label>
-              {/* Stacked on phones: "Complete Enrollment" is too wide to sit beside "Back" at 360px. */}
-              <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 mt-4">
-                <button type="button" onClick={() => setStep(2)} className="btn-outline flex-1 justify-center"><Icon name="arrowLeft" className="w-5 h-5" /> Back</button>
-                <button type="submit" disabled={!form.plan || !form.agreeTerms || status === 'sending'} className="btn-primary flex-1 justify-center disabled:opacity-40">
-                  {status === 'sending' ? 'Sending…' : 'Complete Enrollment'}
-                </button>
-              </div>
-              {status === 'error' && (
-                <p role="alert" className="text-sm text-rose-300 font-body">
-                  Sorry, your enrolment could not be sent. Please email us at{' '}
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>.
-                </p>
-              )}
-            </form>
+            <PlanStep
+              formName={FORM_NAME}
+              planId={form.planId}
+              agreeTerms={form.agreeTerms}
+              status={status}
+              onPlanChange={(planId) => setForm({ ...form, planId })}
+              onAgreeChange={(agreeTerms) => setForm({ ...form, agreeTerms })}
+              onBack={() => setStep(2)}
+              onSubmit={(e) => void handleComplete(e)}
+            />
           )}
 
-          {step === 4 && (
-            <div className="text-center py-8">
-              <div className="flex justify-center mb-6"><IconBadge name="check" size="lg" /></div>
-              <h2 className="font-serif text-2xl font-bold text-gold-100 mb-4">Thank You!</h2>
-              <p className="text-gold-100/75 font-body">
-                We've received your enrolment. We'll email you a link to set your password once it's confirmed.
-              </p>
-            </div>
-          )}
+          {outcome && <EnrolmentResult key={outcome} outcome={outcome} planId={paymentReturn.planId} />}
         </div>
 
         <p className="text-center text-sm text-gold-100/80 font-body mt-6">

@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+# Shows the payment step of the enrolment form. Previews only, with Stripe test
+# keys; see docs/payments.md before turning it on for the live site.
+[context.deploy-preview.environment]
+  VITE_PAYMENTS = "on"
+
 # No SPA catch-all: every route is prerendered (scripts/prerender.mjs), so
 # Netlify serves the matching .html file directly, and any unknown path gets
 # dist/404.html with a real 404 status.
