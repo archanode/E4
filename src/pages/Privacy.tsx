@@ -77,6 +77,12 @@ export default function Privacy(): React.JSX.Element {
                 name, email, chosen plan and payment details. We never see or store your full card number.
               </LegalItem>
             )}
+            {PAYMENTS_ENABLED && (
+              <LegalItem>
+                <strong className="text-gold-100">Resend</strong> delivers the purchase confirmation email. It
+                receives your name, email and what you bought.
+              </LegalItem>
+            )}
             <LegalItem>
               <strong className="text-gold-100">Google</strong> provides Google Analytics, only after you accept.
               Our web fonts are served from our own website, so loading them sends nothing to Google.

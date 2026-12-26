@@ -27,8 +27,8 @@ function message(outcome: EnrolmentOutcome, planId: string | null | undefined): 
     return "We've received your enrolment. We'll email you a link to set your password once it's confirmed."
   }
   return findPlan(planId)?.courseId
-    ? "Once your payment is confirmed, your course opens in the student portal. If you're new, we'll email you a link to set your password."
-    : "We'll email you to arrange your lesson time once your payment is confirmed."
+    ? "Once your payment is confirmed, your course opens in the student portal. We'll email you a purchase confirmation; if you're new, it includes a link to set your password."
+    : "Once your payment is confirmed, we'll email you a purchase confirmation and arrange your lesson time."
 }
 
 /** Shown after the form is sent, and when the student comes back from Stripe. */

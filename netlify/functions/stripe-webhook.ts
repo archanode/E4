@@ -1,25 +1,49 @@
 // POST /api/stripe-webhook
-// Stripe calls this when a payment is confirmed. For a course, the student is
-// invited (if new) and the course is unlocked. Any error returns 500, which makes
-// Stripe try again later.
+// Stripe calls this when a payment is confirmed. The student gets the "Purchase
+// completed" email and, for a course, access to it. Any error returns 500, which
+// makes Stripe try again later.
 import type Stripe from 'stripe'
 import { findPlan } from '../../src/data/plans'
+import { buildPurchaseEmail } from '../lib/purchaseEmail'
+import { isEmailReady, sendEmail } from '../lib/sendEmail'
+import { setupUrl } from '../lib/setupLink'
 import { getStripe, isLiveSite, mayGrantAccess, type FunctionContext } from '../lib/stripe'
-import { grantCourse } from '../lib/students'
+import { grantCourse, grantCourseWithInvite, markPaymentDone } from '../lib/students'
 
-async function handlePaidSession(session: Stripe.Checkout.Session, context: FunctionContext): Promise<void> {
+interface Site { context: FunctionContext; origin: string; secret: string }
+
+async function handlePaidSession(session: Stripe.Checkout.Session, site: Site): Promise<void> {
   // Some payment methods confirm days later; Stripe then sends async_payment_succeeded.
   if (session.payment_status !== 'paid') return
   const plan = findPlan(session.metadata?.planId)
-  // Private lessons unlock nothing; the academy arranges them from the enrolment form.
-  if (!plan?.courseId) return
-  const email = session.customer_details?.email ?? session.customer_email
+  if (!plan) return
+  const email = (session.customer_details?.email ?? session.customer_email)?.trim().toLowerCase()
   if (!email) throw new Error(`Payment ${session.id} has no email`)
-  if (!mayGrantAccess(context, email)) {
-    console.log(`Test payment ${session.id}: email is not in STRIPE_TEST_EMAILS, so no access was given.`)
+  if (!mayGrantAccess(site.context, email)) {
+    console.log(`Test payment ${session.id}: email is not in STRIPE_TEST_EMAILS, so nothing was sent or unlocked.`)
     return
   }
-  await grantCourse(email, session.metadata?.name ?? '', plan.courseId)
+  const name = session.metadata?.name ?? ''
+
+  if (!isEmailReady()) {
+    console.error('RESEND_API_KEY is missing: no purchase email was sent.')
+    if (plan.courseId) await grantCourseWithInvite(email, name, plan.courseId)
+    return
+  }
+
+  // Private lessons unlock nothing; the academy arranges them by email.
+  const access = plan.courseId ? await grantCourse(email, name, plan.courseId, session.id) : undefined
+  if (access === null) return
+  const content = buildPurchaseEmail({
+    name,
+    plan,
+    amountPaid: session.amount_total ?? plan.price * 100,
+    paidAt: new Date(session.created * 1000),
+    origin: site.origin,
+    setPasswordUrl: access?.needsPassword ? setupUrl(site.origin, access.student.id, site.secret) : undefined,
+  })
+  await sendEmail(email, content, `purchase-${session.id}`)
+  if (access) await markPaymentDone(access.student, session.id)
 }
 
 export default async function handler(request: Request, context: FunctionContext): Promise<Response> {
@@ -42,7 +66,7 @@ export default async function handler(request: Request, context: FunctionContext
 
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
     try {
-      await handlePaidSession(event.data.object, context)
+      await handlePaidSession(event.data.object, { context, secret, origin: new URL(request.url).origin })
     } catch (error) {
       console.error(`Could not process payment event ${event.id}:`, error instanceof Error ? error.message : 'unknown error')
       return new Response('Could not process the payment', { status: 500 })
