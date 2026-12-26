@@ -58,6 +58,15 @@ const salesRoutes: RouteMeta[] = [
     ogType: 'website',
     sitemap: true,
   },
+  {
+    path: '/withdraw',
+    title: `Withdraw From Your Contract${SUFFIX}`,
+    description:
+      'Changed your mind about a chess course or private lessons? Withdraw online within 14 days of buying from E4 Chess Academy and get a receipt by email.',
+    ogType: 'website',
+    sitemap: false,
+    noindex: true,
+  },
 ]
 
 export const routes: RouteMeta[] = [

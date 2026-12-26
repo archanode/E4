@@ -35,6 +35,12 @@ export default function Privacy(): React.JSX.Element {
               number (optional), chess level, goals, chosen plan and your confirmation that you have read this
               policy. We use them to set up your lessons.
             </LegalItem>
+            {PAYMENTS_ENABLED && (
+              <LegalItem>
+                <strong className="text-gold-100">Withdrawal form:</strong> your name, email, what you bought and the
+                date you bought it (optional). We use them to handle your withdrawal and refund.
+              </LegalItem>
+            )}
             <LegalItem>
               <strong className="text-gold-100">Student portal account:</strong> your name, email, password (stored
               only in encrypted form) and the courses you are enrolled in. We use them to give you access to your
@@ -79,7 +85,7 @@ export default function Privacy(): React.JSX.Element {
             )}
             {PAYMENTS_ENABLED && (
               <LegalItem>
-                <strong className="text-gold-100">Resend</strong> delivers the purchase confirmation email. It
+                <strong className="text-gold-100">Resend</strong> delivers our purchase and withdrawal emails. It
                 receives your name, email and what you bought.
               </LegalItem>
             )}

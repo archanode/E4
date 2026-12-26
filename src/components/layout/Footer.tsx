@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import logo from '../../assets/brand/e4-logo.webp'
 import NewsletterForm from './NewsletterForm'
 import { openCookieSettings } from '../../analytics/gtag'
+import { WITHDRAW_LABEL, WITHDRAW_PATH } from '../../lib/withdrawal'
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, SOCIAL_LINKS } from '../../data/contact'
 import { PAYMENTS_ENABLED } from '../../lib/checkout'
 import { Icon, type IconName } from '../ui/Icon'
@@ -108,7 +109,11 @@ export default function Footer() {
             { label: 'Privacy Policy', to: '/privacy' },
             { label: 'Cookie Policy', to: '/cookies' },
             ...(PAYMENTS_ENABLED
-              ? [{ label: 'Terms of Service', to: '/terms' }, { label: 'Refund Policy', to: '/refunds' }]
+              ? [
+                  { label: 'Terms of Service', to: '/terms' },
+                  { label: 'Refund Policy', to: '/refunds' },
+                  { label: WITHDRAW_LABEL, to: WITHDRAW_PATH },
+                ]
               : []),
           ].map((l) => (
             <Link key={l.to} to={l.to} className="text-xs text-gold-100/60 hover:text-gold-400 font-body transition-colors">

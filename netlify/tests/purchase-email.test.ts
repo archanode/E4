@@ -104,6 +104,14 @@ describe('purchase email', () => {
     expect(users[0].app_metadata).toMatchObject({ provider: 'email', roles: ['chess-foundations'], payments: ['cs_test_1'] })
   })
 
+  it('states the right to withdraw and links to the form and terms', async () => {
+    await pay()
+    for (const part of ['within 14 days', `${SITE}/withdraw`, `${SITE}/terms`, `${SITE}/refunds`]) {
+      expect(emails[0].body.html).toContain(part)
+      expect(emails[0].body.text).toContain(part)
+    }
+  })
+
   it('sends a student with a password to the sign-in page', async () => {
     users = [{ id: ID, email: STUDENT, confirmed_at: '2026-12-01T00:00:00Z', app_metadata: { roles: ['chess-foundations'] } }]
     await pay({ planId: 'advanced-strategy', email: 'Student@Example.com' })

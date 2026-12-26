@@ -9,7 +9,13 @@ Status: built, test mode only. The live site does not show the payment step.
 4. The student returns to `/register?payment=success` or `/register?payment=cancelled`.
 
 "Single Private Lesson" is for enrolled students only, so it is sent without payment.
-Refunds do not remove course access; remove the role in Netlify Identity by hand.
+
+## Withdrawals and refunds
+Students use `/withdraw` (required in Malta since 19 June 2026: Consumer Rights (Amendment) Regulations 2026, LN 145). `POST /api/withdraw` emails them a receipt with the date and time, with a hidden copy to the support mailbox. Nothing is refunded automatically. For each request:
+1. Find the payment in Stripe by the student's email and check the purchase date.
+2. Refund it in Stripe within 14 days of the request.
+3. Remove the course role in Netlify Identity; a refund does not do that.
+4. Tell the student.
 
 ## Settings (Netlify environment variables, set by the owner)
 | Name | Value |
@@ -27,8 +33,7 @@ Webhook events: `checkout.session.completed` and `checkout.session.async_payment
 
 ## Before going live
 - Terms (`src/pages/Terms.tsx`) and refund policy (`src/pages/Refunds.tsx`): drafted, shown only when payments are on. Fill in every `OwnerBlank`, then a lawyer's review. A production build fails while blanks remain.
-- Online withdrawal function: required in Malta since 19 June 2026 (Consumer Rights (Amendment) Regulations 2026, LN 145). A clearly labelled form, available for the 14 days, with a confirmation step and an automatic email receipt showing date and time. Not built yet.
-- Add the terms and the withdrawal information to the purchase email.
+- A lawyer's check of the purchase email: it states the right to withdraw in full but only links to the terms, and it needs the legal name and address once known.
 - VAT decision from the accountant (Stripe Tax is not used by the code).
 - Live key and live webhook in the production context, then `VITE_PAYMENTS = "on"` there.
 - One real purchase and refund.

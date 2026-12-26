@@ -11,8 +11,8 @@ export function isEmailReady(): boolean {
   return Boolean(process.env.RESEND_API_KEY)
 }
 
-/** Repeating the same `key` within 24 hours does not send a second email. */
-export async function sendEmail(to: string, content: EmailContent, key: string): Promise<void> {
+/** Repeating the same `key` within 24 hours does not send a second email. `copyTo` is hidden from the recipient. */
+export async function sendEmail(to: string, content: EmailContent, key: string, copyTo?: string): Promise<void> {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -23,13 +23,14 @@ export async function sendEmail(to: string, content: EmailContent, key: string):
     body: JSON.stringify({
       from: process.env.EMAIL_FROM || `E4 Chess Academy <${CONTACT_EMAIL}>`,
       to: [to],
+      ...(copyTo ? { bcc: [copyTo] } : {}),
       reply_to: CONTACT_EMAIL,
       ...content,
     }),
   })
   if (response.ok) return
   const problem = (await response.json().catch(() => null)) as { name?: string } | null
-  // This payment's email already went out, with slightly different content.
+  // This email already went out, with slightly different content.
   if (problem?.name === 'invalid_idempotent_request') return
   throw new Error(`Email was refused with status ${response.status} (${problem?.name ?? 'unknown'})`)
 }

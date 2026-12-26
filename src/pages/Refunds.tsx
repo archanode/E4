@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { LegalItem, LegalList, LegalPage, LegalSection } from '../components/legal/LegalPage'
 import OwnerBlank from '../components/legal/OwnerBlank'
 import { CONTACT_EMAIL } from '../data/contact'
+import { WITHDRAW_LABEL, WITHDRAW_PATH } from '../lib/withdrawal'
 
 // DRAFT - owner and a lawyer to review before live payments. Only routed when
 // payments are on (see App.tsx).
@@ -26,7 +27,8 @@ export default function Refunds(): React.JSX.Element {
       <LegalSection heading="How to cancel">
         <LegalList>
           <LegalItem>
-            Online: <OwnerBlank>link to the online cancellation form, to be built before live payments</OwnerBlank>.
+            Online: <Link to={WITHDRAW_PATH} className={linkClass}>{WITHDRAW_LABEL}</Link>. It takes a minute, and we
+            email you a receipt with the date and time.
           </LegalItem>
           <LegalItem>
             By email: write to {mail} with your name, what you bought and that you want to cancel. You can use the
@@ -34,8 +36,7 @@ export default function Refunds(): React.JSX.Element {
           </LegalItem>
         </LegalList>
         <p>
-          You are in time if you send your message before the 14 days end. We will confirm by email that we
-          received it.
+          You are in time if you send it before the 14 days end. We will confirm by email that we received it.
         </p>
       </LegalSection>
 
