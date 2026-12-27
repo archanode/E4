@@ -12,7 +12,7 @@ const mail = <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>{CONTACT_
 
 export default function Terms(): React.JSX.Element {
   return (
-    <LegalPage label="Our Agreement" title="Terms of Service" updated="26 December 2026">
+    <LegalPage label="Our Agreement" title="Terms of Service" updated="27 December 2026">
       <LegalSection heading="Who we are">
         <p>
           E4 Chess Academy is run by <OwnerBlank>legal name of the business or person</OwnerBlank>,{' '}
@@ -47,9 +47,8 @@ export default function Terms(): React.JSX.Element {
           </LegalItem>
         </LegalList>
         <p>
-          Lessons are held online or in person. Portal access lasts{' '}
-          <OwnerBlank>for example, until 3 months after the last lesson</OwnerBlank>. Private lessons must be used
-          within <OwnerBlank>for example, 3 months of purchase</OwnerBlank>.
+          Lessons are held online or in person. Portal access lasts until 3 months after the last lesson of your
+          course. Private lessons must be used within 3 months of purchase.
         </p>
       </LegalSection>
 
@@ -66,12 +65,11 @@ export default function Terms(): React.JSX.Element {
         <LegalList>
           <LegalItem>We will tell you the date, time and place of your lessons before they start.</LegalItem>
           <LegalItem>
-            To move a private lesson, tell us at least{' '}
-            <OwnerBlank>for example, 24 hours</OwnerBlank> before it starts. With less notice, the lesson may count
-            as used.
+            To move a private lesson, tell us at least 24 hours before it starts. With less notice, the lesson may
+            count as used.
           </LegalItem>
           <LegalItem>
-            If you miss a group lesson: <OwnerBlank>for example, no refund, but the material is in the portal</OwnerBlank>.
+            If you miss a group lesson, we do not refund it, but you can study its material in the student portal.
           </LegalItem>
           <LegalItem>
             If we have to cancel a lesson, we will offer you a new date. If you cannot make it, we will refund that

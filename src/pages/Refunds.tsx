@@ -16,7 +16,7 @@ const mail = <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>{CONTACT_
 
 export default function Refunds(): React.JSX.Element {
   return (
-    <LegalPage label="Your Purchase" title="Refund Policy" updated="26 December 2026">
+    <LegalPage label="Your Purchase" title="Refund Policy" updated="27 December 2026">
       <LegalSection heading="Changed your mind? You have 14 days">
         <p>
           You can cancel any course or lesson purchase within 14 days of the day you bought it, without giving a
@@ -48,14 +48,19 @@ export default function Refunds(): React.JSX.Element {
       </LegalSection>
 
       <LegalSection heading="After 14 days">
+        <p>You can still stop. Tell us by email, and we refund the part you have not had:</p>
         <LegalList>
           <LegalItem>
-            <strong className="text-gold-100">Group courses:</strong>{' '}
-            <OwnerBlank>for example, no refund, or a refund of the lessons not yet given</OwnerBlank>.
+            <strong className="text-gold-100">Group courses:</strong> the lessons not yet given on the day you tell
+            us. Lessons you missed are not refunded.
           </LegalItem>
           <LegalItem>
-            <strong className="text-gold-100">Private lessons:</strong>{' '}
-            <OwnerBlank>for example, a refund of the unused lessons</OwnerBlank>.
+            <strong className="text-gold-100">Private lessons:</strong> the lessons you have not used, if you tell us
+            within 3 months of purchase.
+          </LegalItem>
+          <LegalItem>
+            <strong className="text-gold-100">How we work it out:</strong> the price you paid, divided by the number
+            of lessons you bought, for each lesson we refund.
           </LegalItem>
           <LegalItem>
             <strong className="text-gold-100">Illness or other serious reasons:</strong> write to us and we will look
