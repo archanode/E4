@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { LegalItem, LegalList, LegalPage, LegalSection } from '../components/legal/LegalPage'
-import OwnerBlank from '../components/legal/OwnerBlank'
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, LEGAL_NAME, POSTAL_ADDRESS, VAT_NUMBER } from '../data/contact'
 import { PRIVATE_PACKAGE, TRIAL_LESSON } from '../data/pricing'
 
@@ -52,10 +51,12 @@ export default function Terms(): React.JSX.Element {
 
       <LegalSection heading="Prices and payment">
         <p>
-          Prices are in euros and are one-time payments, not subscriptions.{' '}
-          <OwnerBlank>whether prices include VAT, or no VAT is charged</OwnerBlank>. You pay the full price when you
-          enrol, on a secure page run by Stripe. Our contract with you starts when your payment is confirmed. We
-          then email you a purchase confirmation.
+          Prices are in euros and are one-time payments, not subscriptions. The price you see is the total you pay:
+          no VAT is added, because we are registered under Article 11 of the Maltese VAT Act (small undertakings).
+        </p>
+        <p>
+          You pay the full price when you enrol, on a secure page run by Stripe. Our contract with you starts when
+          your payment is confirmed. We then email you a purchase confirmation.
         </p>
       </LegalSection>
 

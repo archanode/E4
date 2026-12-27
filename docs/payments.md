@@ -32,8 +32,8 @@ If the email cannot be sent, the webhook returns an error and Stripe retries; ch
 Webhook events: `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 
 ## Before going live
-- Terms (`src/pages/Terms.tsx`) and refund policy (`src/pages/Refunds.tsx`): drafted, shown only when payments are on. Fill in every `OwnerBlank`, then a lawyer's review. A production build fails while blanks remain.
+- Terms (`src/pages/Terms.tsx`) and refund policy (`src/pages/Refunds.tsx`): drafted, shown only when payments are on. All blanks are filled in; a lawyer's review is still needed. Wrap a missing fact in `OwnerBlank` and a production build fails until it is filled in.
 - A lawyer's check of the purchase email: it states the right to withdraw in full and names the seller, but only links to the full terms.
-- VAT decision from the accountant (Stripe Tax is not used by the code).
+- VAT: Article 11 (small undertaking), so prices are final and no VAT is added. Ask the accountant about online students in other EU countries.
 - Live key and live webhook in the production context, then `VITE_PAYMENTS = "on"` there.
 - One real purchase and refund.
