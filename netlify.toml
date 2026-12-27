@@ -2,8 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
-# Shows the payment step of the enrolment form. Previews only, with Stripe test
-# keys; see docs/payments.md before turning it on for the live site.
+# Shows the payment step, terms, refund and withdrawal pages. The live site uses
+# Stripe live keys and previews use test keys; see docs/payments.md.
+[context.production.environment]
+  VITE_PAYMENTS = "on"
+
 [context.deploy-preview.environment]
   VITE_PAYMENTS = "on"
 

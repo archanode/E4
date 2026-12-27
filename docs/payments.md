@@ -1,6 +1,6 @@
 # Payments (Stripe)
 
-Status: built, test mode only. The live site does not show the payment step.
+Status: real payments on the live site, test payments on previews.
 
 ## How it works
 1. The student completes the enrolment form. It is saved in Netlify Forms, as before.
@@ -25,15 +25,15 @@ Students use `/withdraw` (required in Malta since 19 June 2026: Consumer Rights 
 | `STRIPE_TEST_EMAILS` | Deploy previews only. Comma-separated emails that a test payment may unlock courses for. Previews share the live student accounts. |
 | `RESEND_API_KEY` | Resend key with sending access only. Without it, no purchase email is sent and new course students get Netlify's standard invitation. |
 | `EMAIL_FROM` | Optional. Default: `E4 Chess Academy <support@e4chess.academy>`. The domain must be verified in Resend. |
-| `VITE_PAYMENTS` | `on` shows the payment step. Set in `netlify.toml`, previews only. |
+| `VITE_PAYMENTS` | `on` shows the payment step and policy pages. Set in `netlify.toml` for the live site and previews. To stop taking payments, remove it from `context.production` and redeploy. |
 
 If the email cannot be sent, the webhook returns an error and Stripe retries; check Stripe > Webhooks for failures.
 
 Webhook events: `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 
-## Before going live
-- Terms (`src/pages/Terms.tsx`) and refund policy (`src/pages/Refunds.tsx`): drafted, shown only when payments are on. All blanks are filled in; a lawyer's review is still needed. Wrap a missing fact in `OwnerBlank` and a production build fails until it is filled in.
-- A lawyer's check of the purchase email: it states the right to withdraw in full and names the seller, but only links to the full terms.
-- VAT: Article 11 (small undertaking), so prices are final and no VAT is added. Ask the accountant about online students in other EU countries.
-- Live key and live webhook in the production context, then `VITE_PAYMENTS = "on"` there.
+## After going live
 - One real purchase and refund.
+- Expire the old Stripe secret key ending `mCqs` once the real purchase works.
+- VAT: Article 11 (small undertaking), so prices are final and no VAT is added. Ask the accountant about online students in other EU countries.
+- The owner's lawyer approved the terms, refund policy and purchase email on 27 December 2026. Ask again before changing their meaning.
+- If a fact on a policy page is missing, wrap it in `OwnerBlank`; the live build fails until it is filled in.

@@ -1,6 +1,6 @@
 // Sends a student to Stripe's payment page.
 
-/** Set per deploy in netlify.toml, so the live site stays without payments until we switch it on. */
+/** Set per deploy context in netlify.toml, so payments can be switched off. */
 export const PAYMENTS_ENABLED = import.meta.env.VITE_PAYMENTS === 'on'
 
 const STORAGE_KEY = 'e4-pending-payment'
