@@ -45,6 +45,9 @@ function renderPage(meta, url) {
   const appHtml = render(url)
   const h1Count = (appHtml.match(/<h1[\s>]/g) ?? []).length
   if (h1Count !== 1) throw new Error(`${meta.path}: expected exactly one <h1>, found ${h1Count}`)
+  if (process.env.CONTEXT === 'production' && appHtml.includes('data-owner-blank')) {
+    throw new Error(`${meta.path}: fill in the [TO CONFIRM] blanks before publishing`)
+  }
   return template.replace(HEAD_BLOCK, renderHeadTags(meta)).replace('<!--app-html-->', appHtml)
 }
 

@@ -1,15 +1,19 @@
 import { useState } from 'react'
 import { updateUser } from '@netlify/identity'
-import { authErrorMessage, completeInvite } from '../../lib/auth'
+import { authErrorMessage, completeInvite, completeSetup, isSetupExpired } from '../../lib/auth'
 import FormError from './FormError'
 
 interface SetPasswordFormProps {
-  /** Present for a new student's invite; absent for a password reset (already signed in by the link). */
+  /** Present for a new student's invite. With neither token it is a password reset (already signed in by the link). */
   inviteToken?: string
+  /** Present for a new student arriving from the purchase email. */
+  setupToken?: string
   onDone: () => void
+  /** The purchase-email link was already used or is too old. */
+  onLinkExpired: (message: string) => void
 }
 
-export default function SetPasswordForm({ inviteToken, onDone }: SetPasswordFormProps): React.JSX.Element {
+export default function SetPasswordForm({ inviteToken, setupToken, onDone, onLinkExpired }: SetPasswordFormProps): React.JSX.Element {
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -19,10 +23,15 @@ export default function SetPasswordForm({ inviteToken, onDone }: SetPasswordForm
     setBusy(true)
     setError('')
     try {
-      if (inviteToken) await completeInvite(inviteToken, password)
+      if (setupToken) await completeSetup(setupToken, password)
+      else if (inviteToken) await completeInvite(inviteToken, password)
       else await updateUser({ password })
       onDone()
     } catch (err) {
+      if (isSetupExpired(err)) {
+        onLinkExpired(authErrorMessage(err))
+        return
+      }
       setError(authErrorMessage(err))
       setBusy(false)
     }

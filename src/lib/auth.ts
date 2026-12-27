@@ -36,6 +36,42 @@ export async function completeInvite(token: string, password: string): Promise<v
   await login(user.email ?? '', password)
 }
 
+const SETUP_HASH = /^#setup=([\w-]+\.[\w-]+)$/
+const SETUP_EXPIRED = 'setup link expired'
+let setupToken: string | null = null
+
+/** Reads the code from a purchase-email link, and takes it out of the address bar. */
+export function readSetupToken(): string | null {
+  const match = SETUP_HASH.exec(window.location.hash)
+  if (match) {
+    setupToken = match[1]
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+  }
+  return setupToken
+}
+
+/** Saves a new student's first password and signs them in. */
+export async function completeSetup(token: string, password: string): Promise<void> {
+  const response = await fetch('/api/set-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token, password }),
+  })
+  if (response.status === 410) {
+    setupToken = null
+    throw new Error(SETUP_EXPIRED)
+  }
+  if (response.status === 400) throw new Error('password not accepted')
+  if (!response.ok) throw new Error(`Set password failed with status ${response.status}`)
+  const { email } = (await response.json()) as { email: string }
+  setupToken = null
+  await login(email, password)
+}
+
+export function isSetupExpired(error: unknown): boolean {
+  return error instanceof Error && error.message === SETUP_EXPIRED
+}
+
 /** Turns Identity's technical errors into a message a student can act on. */
 export function authErrorMessage(error: unknown): string {
   const message = error instanceof Error ? error.message.toLowerCase() : ''
@@ -43,6 +79,10 @@ export function authErrorMessage(error: unknown): string {
   if (message.includes('no user found') || message.includes('invalid_grant') || message.includes('password invalid')) {
     return 'Incorrect email or password.'
   }
+  if (message === SETUP_EXPIRED) {
+    return 'This link has already been used or has expired. If you haven\'t chosen a password yet, use "Forgot password" on this page.'
+  }
+  if (message === 'password not accepted') return 'Please choose a password between 8 and 72 characters.'
   if (message.includes('token') || message.includes('expired') || message.includes('not found')) {
     return `This link is no longer valid. Request a new one, or write to ${CONTACT_EMAIL}.`
   }

@@ -5,12 +5,12 @@ import logo from '../assets/brand/e4-logo.webp'
 import ForgotPasswordForm from '../components/auth/ForgotPasswordForm'
 import SetPasswordForm from '../components/auth/SetPasswordForm'
 import SignInForm from '../components/auth/SignInForm'
-import { authErrorMessage, redeemAuthHash } from '../lib/auth'
+import { authErrorMessage, readSetupToken, redeemAuthHash } from '../lib/auth'
 
 type View =
   | { name: 'signIn'; error: string }
   | { name: 'forgot' }
-  | { name: 'setPassword'; inviteToken?: string }
+  | { name: 'setPassword'; inviteToken?: string; setupToken?: string }
 
 const headings: Record<View['name'], string> = {
   signIn: 'Sign In',
@@ -23,11 +23,16 @@ export default function Login(): React.JSX.Element {
   const [view, setView] = useState<View>({ name: 'signIn', error: '' })
   const openPortal = (): void => void navigate('/portal', { replace: true })
 
-  // Finish an invite or reset link, or skip the form when already signed in.
+  // Finish a purchase, invite or reset link, or skip the form when already signed in.
   useEffect(() => {
     let active = true
     const start = async (): Promise<void> => {
       try {
+        const setupToken = readSetupToken()
+        if (setupToken) {
+          setView({ name: 'setPassword', setupToken })
+          return
+        }
         const result = await redeemAuthHash()
         if (!active) return
         if (result?.type === 'invite') setView({ name: 'setPassword', inviteToken: result.token })
@@ -61,7 +66,10 @@ export default function Login(): React.JSX.Element {
             <SignInForm key={view.error} initialError={view.error} onSignedIn={openPortal} onForgotPassword={() => setView({ name: 'forgot' })} />
           )}
           {view.name === 'forgot' && <ForgotPasswordForm onBack={() => setView({ name: 'signIn', error: '' })} />}
-          {view.name === 'setPassword' && <SetPasswordForm inviteToken={view.inviteToken} onDone={openPortal} />}
+          {view.name === 'setPassword' && (
+            <SetPasswordForm inviteToken={view.inviteToken} setupToken={view.setupToken} onDone={openPortal}
+              onLinkExpired={(error) => setView({ name: 'signIn', error })} />
+          )}
         </div>
 
         <p className="text-center text-sm text-gold-100/80 font-body mt-6">

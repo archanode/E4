@@ -1,6 +1,7 @@
 // The ONE list of prerendered routes. The prerender script renders each entry
 // to static HTML and builds sitemap.xml from the entries with sitemap: true.
 import { courses, type Course } from '../data/courses'
+import { PAYMENTS_ENABLED } from '../lib/checkout'
 import { courseJsonLd, organizationJsonLd } from './structuredData'
 
 export interface RouteMeta {
@@ -38,6 +39,35 @@ function courseRoute(course: Course): RouteMeta {
     jsonLd: [courseJsonLd(course)],
   }
 }
+
+/** Published together with the payment step. */
+const salesRoutes: RouteMeta[] = [
+  {
+    path: '/terms',
+    title: `Terms of Service${SUFFIX}`,
+    description:
+      'The terms for buying chess courses and private lessons from E4 Chess Academy: who can enrol, what is included, prices, lesson changes and your rights.',
+    ogType: 'website',
+    sitemap: true,
+  },
+  {
+    path: '/refunds',
+    title: `Refund Policy${SUFFIX}`,
+    description:
+      'How to cancel a course or private lessons bought from E4 Chess Academy: your 14 days to change your mind, how refunds are paid and what happens afterwards.',
+    ogType: 'website',
+    sitemap: true,
+  },
+  {
+    path: '/withdraw',
+    title: `Withdraw From Your Contract${SUFFIX}`,
+    description:
+      'Changed your mind about a chess course or private lessons? Withdraw online within 14 days of buying from E4 Chess Academy and get a receipt by email.',
+    ogType: 'website',
+    sitemap: false,
+    noindex: true,
+  },
+]
 
 export const routes: RouteMeta[] = [
   {
@@ -114,6 +144,7 @@ export const routes: RouteMeta[] = [
     ogType: 'website',
     sitemap: true,
   },
+  ...(PAYMENTS_ENABLED ? salesRoutes : []),
   {
     path: '/login',
     title: `Sign In${SUFFIX}`,

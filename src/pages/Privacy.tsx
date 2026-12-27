@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { LegalItem, LegalList, LegalPage, LegalSection } from '../components/legal/LegalPage'
-import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '../data/contact'
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, LEGAL_NAME, POSTAL_ADDRESS } from '../data/contact'
+import { PAYMENTS_ENABLED } from '../lib/checkout'
 
 // DRAFT - owner to review before merge. Written from what the site actually
 // does (Netlify hosting, Netlify Forms, self-hosted fonts, consent-gated Google
@@ -14,12 +15,11 @@ const mail = (
 
 export default function Privacy(): React.JSX.Element {
   return (
-    <LegalPage label="Your Data" title="Privacy Policy" updated="24 December 2026">
+    <LegalPage label="Your Data" title="Privacy Policy" updated="27 December 2026">
       <LegalSection heading="Who we are">
-        {/* TODO(owner): add the legal name and postal address of the business, if different. */}
         <p>
-          This website is run by E4 Chess Academy, based in Malta. We are responsible for the personal data
-          collected through it. You can reach us at {mail} or {CONTACT_PHONE_DISPLAY}.
+          This website is run by {LEGAL_NAME}, trading as E4 Chess Academy, {POSTAL_ADDRESS}. We are responsible for
+          the personal data collected through it. You can reach us at {mail} or {CONTACT_PHONE_DISPLAY}.
         </p>
       </LegalSection>
 
@@ -34,6 +34,12 @@ export default function Privacy(): React.JSX.Element {
               number (optional), chess level, goals, chosen plan and your confirmation that you have read this
               policy. We use them to set up your lessons.
             </LegalItem>
+            {PAYMENTS_ENABLED && (
+              <LegalItem>
+                <strong className="text-gold-100">Withdrawal form:</strong> your name, email, what you bought and the
+                date you bought it (optional). We use them to handle your withdrawal and refund.
+              </LegalItem>
+            )}
             <LegalItem>
               <strong className="text-gold-100">Student portal account:</strong> your name, email, password (stored
               only in encrypted form) and the courses you are enrolled in. We use them to give you access to your
@@ -70,6 +76,18 @@ export default function Privacy(): React.JSX.Element {
               <strong className="text-gold-100">Netlify, Inc.</strong> (United States) hosts the website and stores
               form submissions (contact, enrolment and newsletter) and student portal accounts in our Netlify account.
             </LegalItem>
+            {PAYMENTS_ENABLED && (
+              <LegalItem>
+                <strong className="text-gold-100">Stripe</strong> takes payments on its own page. It receives your
+                name, email, chosen plan and payment details. We never see or store your full card number.
+              </LegalItem>
+            )}
+            {PAYMENTS_ENABLED && (
+              <LegalItem>
+                <strong className="text-gold-100">Resend</strong> delivers our purchase and withdrawal emails. It
+                receives your name, email and what you bought.
+              </LegalItem>
+            )}
             <LegalItem>
               <strong className="text-gold-100">Google</strong> provides Google Analytics, only after you accept.
               Our web fonts are served from our own website, so loading them sends nothing to Google.
