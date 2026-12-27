@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { LegalItem, LegalList, LegalPage, LegalSection } from '../components/legal/LegalPage'
-import OwnerBlank from '../components/legal/OwnerBlank'
-import { CONTACT_EMAIL } from '../data/contact'
+import { CONTACT_EMAIL, LEGAL_NAME, POSTAL_ADDRESS } from '../data/contact'
 import { WITHDRAW_LABEL, WITHDRAW_PATH } from '../lib/withdrawal'
 
 // DRAFT - owner and a lawyer to review before live payments. Only routed when
@@ -86,7 +85,7 @@ export default function Refunds(): React.JSX.Element {
       <LegalSection heading="Cancellation form">
         <p>Copy this into an email if you would like to use it:</p>
         <div className="card-luxury p-6 space-y-2">
-          <p>To E4 Chess Academy, <OwnerBlank>postal address</OwnerBlank>, {CONTACT_EMAIL}:</p>
+          <p>To {LEGAL_NAME}, E4 Chess Academy, {POSTAL_ADDRESS}, {CONTACT_EMAIL}:</p>
           <p>I hereby give notice that I withdraw from my contract for the following service:</p>
           <p>Course or lessons bought:</p>
           <p>Date of purchase:</p>

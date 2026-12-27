@@ -33,7 +33,7 @@ Webhook events: `checkout.session.completed` and `checkout.session.async_payment
 
 ## Before going live
 - Terms (`src/pages/Terms.tsx`) and refund policy (`src/pages/Refunds.tsx`): drafted, shown only when payments are on. Fill in every `OwnerBlank`, then a lawyer's review. A production build fails while blanks remain.
-- A lawyer's check of the purchase email: it states the right to withdraw in full but only links to the terms, and it needs the legal name and address once known.
+- A lawyer's check of the purchase email: it states the right to withdraw in full and names the seller, but only links to the full terms.
 - VAT decision from the accountant (Stripe Tax is not used by the code).
 - Live key and live webhook in the production context, then `VITE_PAYMENTS = "on"` there.
 - One real purchase and refund.

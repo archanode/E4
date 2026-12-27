@@ -106,7 +106,7 @@ describe('purchase email', () => {
 
   it('states the right to withdraw and links to the form and terms', async () => {
     await pay()
-    for (const part of ['within 14 days', `${SITE}/withdraw`, `${SITE}/terms`, `${SITE}/refunds`]) {
+    for (const part of ['within 14 days', `${SITE}/withdraw`, `${SITE}/terms`, `${SITE}/refunds`, 'Sold by Elena Ghitza', '3070-0515']) {
       expect(emails[0].body.html).toContain(part)
       expect(emails[0].body.text).toContain(part)
     }

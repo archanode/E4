@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { LegalItem, LegalList, LegalPage, LegalSection } from '../components/legal/LegalPage'
-import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '../data/contact'
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, LEGAL_NAME, POSTAL_ADDRESS } from '../data/contact'
 import { PAYMENTS_ENABLED } from '../lib/checkout'
 
 // DRAFT - owner to review before merge. Written from what the site actually
@@ -15,12 +15,11 @@ const mail = (
 
 export default function Privacy(): React.JSX.Element {
   return (
-    <LegalPage label="Your Data" title="Privacy Policy" updated="24 December 2026">
+    <LegalPage label="Your Data" title="Privacy Policy" updated="27 December 2026">
       <LegalSection heading="Who we are">
-        {/* TODO(owner): add the legal name and postal address of the business, if different. */}
         <p>
-          This website is run by E4 Chess Academy, based in Malta. We are responsible for the personal data
-          collected through it. You can reach us at {mail} or {CONTACT_PHONE_DISPLAY}.
+          This website is run by {LEGAL_NAME}, trading as E4 Chess Academy, {POSTAL_ADDRESS}. We are responsible for
+          the personal data collected through it. You can reach us at {mail} or {CONTACT_PHONE_DISPLAY}.
         </p>
       </LegalSection>
 

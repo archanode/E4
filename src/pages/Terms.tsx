@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { LegalItem, LegalList, LegalPage, LegalSection } from '../components/legal/LegalPage'
 import OwnerBlank from '../components/legal/OwnerBlank'
-import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '../data/contact'
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, LEGAL_NAME, POSTAL_ADDRESS, VAT_NUMBER } from '../data/contact'
 import { PRIVATE_PACKAGE, TRIAL_LESSON } from '../data/pricing'
 
 // DRAFT - owner and a lawyer to review before live payments. Only routed when
@@ -15,10 +15,8 @@ export default function Terms(): React.JSX.Element {
     <LegalPage label="Our Agreement" title="Terms of Service" updated="27 December 2026">
       <LegalSection heading="Who we are">
         <p>
-          E4 Chess Academy is run by <OwnerBlank>legal name of the business or person</OwnerBlank>,{' '}
-          <OwnerBlank>postal address in Malta</OwnerBlank>,{' '}
-          <OwnerBlank>registration and VAT numbers, if any</OwnerBlank>. You can reach us at {mail} or{' '}
-          {CONTACT_PHONE_DISPLAY}.
+          E4 Chess Academy is the trading name of {LEGAL_NAME}, {POSTAL_ADDRESS}. VAT number: {VAT_NUMBER}. You can
+          reach us at {mail} or {CONTACT_PHONE_DISPLAY}.
         </p>
         <p>These terms apply when you buy a course or private lessons from us on this website.</p>
       </LegalSection>
