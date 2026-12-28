@@ -1,7 +1,9 @@
 import Stripe from 'stripe'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { findPlan } from '../../src/data/plans'
 import setPassword from '../functions/set-password'
 import webhook from '../functions/stripe-webhook'
+import { buildSaleEmail } from '../lib/saleEmail'
 
 const SITE = 'https://preview.example.com'
 const SECRET = 'whsec_unit_test'
@@ -9,11 +11,14 @@ const STUDENT = 'student@example.com'
 const ID = '11111111-1111-4111-8111-111111111111'
 
 interface FakeUser { id: string; email: string; confirmed_at?: string; password?: string; app_metadata: Record<string, unknown> }
-interface Email { to: string[]; from: string; subject: string; html: string; text: string }
+interface Email { to: string[]; from: string; reply_to: string; subject: string; html: string; text: string }
 
 let users: FakeUser[]
 let emails: { key: string | null; body: Email }[]
+/** "New sale" emails to the academy, kept apart from the student's. */
+let sales: { key: string | null; body: Email }[]
 let emailStatus: number
+let saleStatus: number
 let otherCalls: string[]
 
 /** Stands in for Resend and Netlify Identity's admin API. */
@@ -22,8 +27,13 @@ async function fakeFetch(input: string | URL | Request, init?: RequestInit): Pro
   const method = init?.method ?? 'GET'
   const body = init?.body ? JSON.parse(String(init.body)) : {}
   if (url.startsWith('https://api.resend.com/')) {
-    if (emailStatus !== 200) return Response.json({ name: 'validation_error' }, { status: emailStatus })
-    emails.push({ key: new Headers(init?.headers).get('Idempotency-Key'), body })
+    const key = new Headers(init?.headers).get('Idempotency-Key')
+    const isSale = Boolean(key?.startsWith('sale-'))
+    const status = isSale ? saleStatus : emailStatus
+    if (status !== 200) return Response.json({ name: 'validation_error' }, { status })
+    const box = isSale ? sales : emails
+    // Like Resend: a repeated key sends nothing.
+    if (!box.some((sent) => sent.key === key)) box.push({ key, body })
     return Response.json({ id: 'email_1' })
   }
   if (url.includes('/admin/users?')) return Response.json({ users })
@@ -67,8 +77,10 @@ const choose = (token: string, password = 'new-password', origin = SITE): Promis
 beforeEach(() => {
   users = []
   emails = []
+  sales = []
   otherCalls = []
   emailStatus = 200
+  saleStatus = 200
   vi.stubGlobal('fetch', fakeFetch)
   vi.stubGlobal('netlifyIdentityContext', { url: `${SITE}/.netlify/identity`, token: 'operator' })
   vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_unit')
@@ -153,6 +165,7 @@ describe('purchase email', () => {
   it('sends nothing for a test payment from an unlisted email', async () => {
     expect(await pay({ email: 'stranger@example.com' })).toBe(200)
     expect(emails).toHaveLength(0)
+    expect(sales).toHaveLength(0)
     expect(users).toHaveLength(0)
   })
 
@@ -160,6 +173,54 @@ describe('purchase email', () => {
     await pay({ name: '<img src=x onerror=alert(1)>' })
     expect(emails[0].body.html).not.toContain('<img src=x')
     expect(emails[0].body.html).toContain('&lt;img src=x')
+  })
+})
+
+describe('new sale email', () => {
+  it('tells the academy who is waiting for a lesson time, and replies go to the student', async () => {
+    await pay({ planId: 'trial-lesson' })
+    expect(sales).toHaveLength(1)
+    const { key, body } = sales[0]
+    expect(key).toBe('sale-cs_test_1')
+    expect(body.to).toEqual(['support@e4chess.academy'])
+    expect(body.reply_to).toBe(STUDENT)
+    expect(emails[0].body.reply_to).toBe('support@e4chess.academy')
+    expect(body.subject).toBe('Test sale: Trial Lesson, €250 (Ana Test)')
+    for (const part of ['Trial Lesson', 'Ana Test', STUDENT, '€250', '26 December 2026', 'arrange the lesson time', 'test payment']) {
+      expect(body.html).toContain(part)
+      expect(body.text).toContain(part)
+    }
+  })
+
+  it('says a course is already open, and never contains the password link', async () => {
+    await pay()
+    expect(sales[0].body.html).toContain('already open')
+    expect(sales[0].body.html).not.toContain('#setup=')
+  })
+
+  it('is retried after a failure without emailing the student again', async () => {
+    saleStatus = 500
+    expect(await pay()).toBe(500)
+    expect(emails).toHaveLength(1)
+    expect(users[0].app_metadata.roles).toEqual(['chess-foundations'])
+    saleStatus = 200
+    expect(await pay()).toBe(200)
+    expect(await pay()).toBe(200)
+    expect(emails).toHaveLength(1)
+    expect(sales).toHaveLength(1)
+  })
+
+  it('keeps the subject on one line and shows a name as plain text', async () => {
+    await pay({ name: 'Ana\r\n<b>Test</b>' })
+    expect(sales[0].body.subject).toContain('(Ana <b>Test</b>)')
+    expect(sales[0].body.html).not.toContain('<b>Test')
+  })
+
+  it('is worded as a real sale on the live site', () => {
+    const plan = findPlan('trial-lesson')!
+    const { subject, text } = buildSaleEmail({ name: 'Ana Test', email: STUDENT, plan, amountPaid: 2000, paidAt: new Date(), origin: SITE, isTest: false })
+    expect(subject).toBe('New sale: Trial Lesson, €20 (Ana Test)')
+    expect(text).not.toMatch(/test payment/i)
   })
 })
 

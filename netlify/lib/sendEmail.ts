@@ -7,12 +7,19 @@ export interface EmailContent {
   text: string
 }
 
+interface SendOptions {
+  /** Gets a copy, hidden from the recipient. */
+  copyTo?: string
+  /** Who a reply goes to. Default: the academy. */
+  replyTo?: string
+}
+
 export function isEmailReady(): boolean {
   return Boolean(process.env.RESEND_API_KEY)
 }
 
-/** Repeating the same `key` within 24 hours does not send a second email. `copyTo` is hidden from the recipient. */
-export async function sendEmail(to: string, content: EmailContent, key: string, copyTo?: string): Promise<void> {
+/** Repeating the same `key` within 24 hours does not send a second email. */
+export async function sendEmail(to: string, content: EmailContent, key: string, { copyTo, replyTo = CONTACT_EMAIL }: SendOptions = {}): Promise<void> {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -24,7 +31,7 @@ export async function sendEmail(to: string, content: EmailContent, key: string, 
       from: process.env.EMAIL_FROM || `E4 Chess Academy <${CONTACT_EMAIL}>`,
       to: [to],
       ...(copyTo ? { bcc: [copyTo] } : {}),
-      reply_to: CONTACT_EMAIL,
+      reply_to: replyTo,
       ...content,
     }),
   })

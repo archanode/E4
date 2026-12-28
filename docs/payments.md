@@ -6,7 +6,8 @@ Status: real payments on the live site, test payments on previews.
 1. The student completes the enrolment form. It is saved in Netlify Forms, as before.
 2. `POST /api/checkout` opens a Stripe payment page. Prices come from `src/data/plans.ts`, not from the browser and not from the Stripe product catalogue.
 3. Stripe calls `POST /api/stripe-webhook` when the payment is confirmed. The student gets the "Purchase completed" email (`netlify/lib/purchaseEmail.ts`). For a course, the account is created if new and gets the course role in Netlify Identity. A new student's email has a button to choose a password (`/login#setup=...`, handled by `POST /api/set-password`); it works once, for 14 days. Later, "Forgot password" does the same job.
-4. The student returns to `/register?payment=success` or `/register?payment=cancelled`.
+4. The academy gets a "New sale" email at the support mailbox (`netlify/lib/saleEmail.ts`). Replying to it writes to the student. On previews it says "Test sale".
+5. The student returns to `/register?payment=success` or `/register?payment=cancelled`.
 
 "Single Private Lesson" is for enrolled students only, so it is sent without payment.
 
@@ -32,8 +33,6 @@ If the email cannot be sent, the webhook returns an error and Stripe retries; ch
 Webhook events: `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 
 ## After going live
-- One real purchase and refund.
-- Expire the old Stripe secret key ending `mCqs` once the real purchase works.
 - VAT: Article 11 (small undertaking), so prices are final and no VAT is added. Ask the accountant about online students in other EU countries.
 - The owner's lawyer approved the terms, refund policy and purchase email on 27 December 2026. Ask again before changing their meaning.
 - If a fact on a policy page is missing, wrap it in `OwnerBlank`; the live build fails until it is filled in.

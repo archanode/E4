@@ -52,7 +52,7 @@ export default async function handler(request: Request): Promise<Response> {
   // The same request sent twice in a day gives one receipt.
   const key = createHash('sha256').update(JSON.stringify([name, email, plan.id, purchaseDate])).digest('hex')
   try {
-    await sendEmail(email, content, `withdrawal-${key}`, CONTACT_EMAIL)
+    await sendEmail(email, content, `withdrawal-${key}`, { copyTo: CONTACT_EMAIL })
   } catch (error) {
     console.error('Could not send a withdrawal receipt:', error instanceof Error ? error.message : 'unknown error')
     return fail('Not available', 502)
