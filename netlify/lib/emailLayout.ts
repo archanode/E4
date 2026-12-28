@@ -84,9 +84,14 @@ interface PageOptions {
   heading: string
   /** HTML built with the helpers above. */
   body: string
+  /** False hides the "Questions?" line, for emails to the academy itself. */
+  contactLine?: boolean
 }
 
-export function emailPage({ origin, title, preheader, eyebrow, heading, body }: PageOptions): string {
+export function emailPage({ origin, title, preheader, eyebrow, heading, body, contactLine = true }: PageOptions): string {
+  const contact = contactLine
+    ? `Questions? Reply to this email or write to <a href="mailto:${CONTACT_EMAIL}" style="color:#dfc080;">${CONTACT_EMAIL}</a><br>`
+    : ''
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${escapeHtml(title)}</title></head>
@@ -103,7 +108,7 @@ export function emailPage({ origin, title, preheader, eyebrow, heading, body }: 
 ${body}
 </td></tr>
 <tr><td align="center" style="padding:26px 10px 0;font:14px/1.7 ${SANS};color:#c5d3d0;">
-Questions? Reply to this email or write to <a href="mailto:${CONTACT_EMAIL}" style="color:#dfc080;">${CONTACT_EMAIL}</a><br>
+${contact}
 <a href="${origin}" style="color:#dfc080;text-decoration:none;">E4 Chess Academy</a> &nbsp;·&nbsp; Think · Plan · Win
 </td></tr>
 </table></td></tr></table></body></html>`

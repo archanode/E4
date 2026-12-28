@@ -1,10 +1,12 @@
 // POST /api/stripe-webhook
 // Stripe calls this when a payment is confirmed. The student gets the "Purchase
-// completed" email and, for a course, access to it. Any error returns 500, which
-// makes Stripe try again later.
+// completed" email and, for a course, access to it. The academy gets a "New sale"
+// email. Any error returns 500, which makes Stripe try again later.
 import type Stripe from 'stripe'
+import { CONTACT_EMAIL } from '../../src/data/contact'
 import { findPlan } from '../../src/data/plans'
 import { buildPurchaseEmail } from '../lib/purchaseEmail'
+import { buildSaleEmail } from '../lib/saleEmail'
 import { isEmailReady, sendEmail } from '../lib/sendEmail'
 import { setupUrl } from '../lib/setupLink'
 import { getStripe, isLiveSite, mayGrantAccess, type FunctionContext } from '../lib/stripe'
@@ -33,17 +35,23 @@ async function handlePaidSession(session: Stripe.Checkout.Session, site: Site): 
 
   // Private lessons unlock nothing; the academy arranges them by email.
   const access = plan.courseId ? await grantCourse(email, name, plan.courseId, session.id) : undefined
-  if (access === null) return
-  const content = buildPurchaseEmail({
+  const sale = {
     name,
     plan,
     amountPaid: session.amount_total ?? plan.price * 100,
     paidAt: new Date(session.created * 1000),
     origin: site.origin,
-    setPasswordUrl: access?.needsPassword ? setupUrl(site.origin, access.student.id, site.secret) : undefined,
-  })
-  await sendEmail(email, content, `purchase-${session.id}`)
-  if (access) await markPaymentDone(access.student, session.id)
+  }
+  // Null means an earlier try already served the student.
+  if (access !== null) {
+    const setPasswordUrl = access?.needsPassword ? setupUrl(site.origin, access.student.id, site.secret) : undefined
+    await sendEmail(email, buildPurchaseEmail({ ...sale, setPasswordUrl }), `purchase-${session.id}`)
+    if (access) await markPaymentDone(access.student, session.id)
+  }
+
+  // Last, so a problem here never delays the student. The key stops duplicates on a retry.
+  const notice = buildSaleEmail({ ...sale, email, isTest: !isLiveSite(site.context) })
+  await sendEmail(CONTACT_EMAIL, notice, `sale-${session.id}`, { replyTo: email })
 }
 
 export default async function handler(request: Request, context: FunctionContext): Promise<Response> {
